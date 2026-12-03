@@ -7,12 +7,12 @@
 
 import HealthKit
 
-@available(iOS 15.0, *)
-extension HKCategoryValuePregnancyTestResult: @retroactive CustomStringConvertible {
-    public var description: String {
+extension HKCategoryValuePregnancyTestResult {
+    /// Name of the value in payload strings
+    var label: String {
         "HKCategoryValuePregnancyTestResult"
     }
-    public var detail: String {
+    var detail: String {
         switch self {
         case .negative:
             return "Negative"
@@ -25,3 +25,5 @@ extension HKCategoryValuePregnancyTestResult: @retroactive CustomStringConvertib
         }
     }
 }
+// MARK: - CategoryValueDescribable
+extension HKCategoryValuePregnancyTestResult: CategoryValueDescribable {}

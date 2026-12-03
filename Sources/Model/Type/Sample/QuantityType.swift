@@ -8,274 +8,215 @@
 import HealthKit
 
 /**
- All HealthKit quantity types
+ All HealthKit qunatitiy types
  */
 public enum QuantityType: Int, CaseIterable, SampleType {
-    case activeEnergyBurned
-    case appleExerciseTime
-    case appleMoveTime
-    case appleSleepingBreathingDisturbances
-    case appleSleepingWristTemperature
-    case appleStandTime
-    case appleWalkingSteadiness
-    case atrialFibrillationBurden
-    case basalBodyTemperature
-    case basalEnergyBurned
-    case bloodAlcoholContent
-    case bloodGlucose
-    case bloodPressureDiastolic
-    case bloodPressureSystolic
-    case bodyFatPercentage
-    case bodyMass
     case bodyMassIndex
+    case bodyFatPercentage
+    case height
+    case bodyMass
+    case leanBodyMass
+    case waistCircumference
+    case stepCount
+    case distanceWalkingRunning
+    case distanceCycling
+    case distanceWheelchair
+    case basalEnergyBurned
+    case activeEnergyBurned
+    case flightsClimbed
+    case nikeFuel
+    case appleExerciseTime
+    case pushCount
+    case distanceSwimming
+    case swimmingStrokeCount
+    case vo2Max
+    case distanceDownhillSnowSports
+    case appleStandTime
+    case walkingSpeed
+    case walkingDoubleSupportPercentage
+    case walkingAsymmetryPercentage
+    case walkingStepLength
+    case sixMinuteWalkTestDistance
+    case stairAscentSpeed
+    case stairDescentSpeed
+    case heartRate
     case bodyTemperature
-    case crossCountrySkiingSpeed
-    case cyclingCadence
-    case cyclingFunctionalThresholdPower
-    case cyclingPower
-    case cyclingSpeed
-    case dietaryBiotin
-    case dietaryCaffeine
-    case dietaryCalcium
-    case dietaryCarbohydrates
-    case dietaryChloride
-    case dietaryCholesterol
-    case dietaryChromium
-    case dietaryCopper
-    case dietaryEnergyConsumed
-    case dietaryFatMonounsaturated
-    case dietaryFatPolyunsaturated
-    case dietaryFatSaturated
+    case basalBodyTemperature
+    case bloodPressureSystolic
+    case bloodPressureDiastolic
+    case respiratoryRate
+    case restingHeartRate
+    case walkingHeartRateAverage
+    case heartRateVariabilitySDNN
+    case oxygenSaturation
+    case peripheralPerfusionIndex
+    case bloodGlucose
+    case numberOfTimesFallen
+    case electrodermalActivity
+    case inhalerUsage
+    case insulinDelivery
+    case bloodAlcoholContent
+    case forcedVitalCapacity
+    case forcedExpiratoryVolume1
+    case peakExpiratoryFlowRate
+    case environmentalAudioExposure
+    case headphoneAudioExposure
     case dietaryFatTotal
-    case dietaryFiber
-    case dietaryFolate
-    case dietaryIodine
-    case dietaryIron
-    case dietaryMagnesium
-    case dietaryManganese
-    case dietaryMolybdenum
-    case dietaryNiacin
-    case dietaryPantothenicAcid
-    case dietaryPhosphorus
-    case dietaryPotassium
-    case dietaryProtein
-    case dietaryRiboflavin
-    case dietarySelenium
+    case dietaryFatPolyunsaturated
+    case dietaryFatMonounsaturated
+    case dietaryFatSaturated
+    case dietaryCholesterol
     case dietarySodium
+    case dietaryCarbohydrates
+    case dietaryFiber
     case dietarySugar
-    case dietaryThiamin
+    case dietaryEnergyConsumed
+    case dietaryProtein
     case dietaryVitaminA
-    case dietaryVitaminB12
     case dietaryVitaminB6
+    case dietaryVitaminB12
     case dietaryVitaminC
     case dietaryVitaminD
     case dietaryVitaminE
     case dietaryVitaminK
-    case dietaryWater
+    case dietaryCalcium
+    case dietaryIron
+    case dietaryThiamin
+    case dietaryRiboflavin
+    case dietaryNiacin
+    case dietaryFolate
+    case dietaryBiotin
+    case dietaryPantothenicAcid
+    case dietaryPhosphorus
+    case dietaryIodine
+    case dietaryMagnesium
     case dietaryZinc
-    case distanceCrossCountrySkiing
-    case distanceCycling
-    case distanceDownhillSnowSports
-    case distancePaddleSports
-    case distanceRowing
-    case distanceSkatingSports
-    case distanceSwimming
-    case distanceWalkingRunning
-    case distanceWheelchair
-    case electrodermalActivity
-    case environmentalAudioExposure
-    case environmentalSoundReduction
-    case estimatedWorkoutEffortScore
-    case flightsClimbed
-    case forcedExpiratoryVolume1
-    case forcedVitalCapacity
-    case headphoneAudioExposure
-    case heartRate
-    case heartRateRecoveryOneMinute
-    case heartRateVariabilitySDNN
-    case height
-    case inhalerUsage
-    case insulinDelivery
-    case leanBodyMass
-    case nikeFuel
-    case numberOfAlcoholicBeverages
-    case numberOfTimesFallen
-    case oxygenSaturation
-    case paddleSportsSpeed
-    case peakExpiratoryFlowRate
-    case peripheralPerfusionIndex
-    case physicalEffort
-    case pushCount
-    case respiratoryRate
-    case restingHeartRate
-    case rowingSpeed
+    case dietarySelenium
+    case dietaryCopper
+    case dietaryManganese
+    case dietaryChromium
+    case dietaryMolybdenum
+    case dietaryChloride
+    case dietaryPotassium
+    case dietaryCaffeine
+    case dietaryWater
+    case uvExposure
+    case appleMoveTime
+    case appleWalkingSteadiness
+    case appleSleepingWristTemperature
+    case runningStrideLength
+    case runningVerticalOscillation
     case runningGroundContactTime
     case runningPower
     case runningSpeed
-    case runningStrideLength
-    case runningVerticalOscillation
-    case sixMinuteWalkTestDistance
-    case stairAscentSpeed
-    case stairDescentSpeed
-    case stepCount
-    case swimmingStrokeCount
-    case timeInDaylight
+    case heartRateRecoveryOneMinute
+    case numberOfAlcoholicBeverages
+    case atrialFibrillationBurden
     case underwaterDepth
-    case uvExposure
-    case vo2Max
-    case walkingAsymmetryPercentage
-    case walkingDoubleSupportPercentage
-    case walkingHeartRateAverage
-    case walkingSpeed
-    case walkingStepLength
-    case waistCircumference
     case waterTemperature
+    case environmentalSoundReduction
+    case cyclingCadence
+    case cyclingFunctionalThresholdPower
+    case cyclingPower
+    case cyclingSpeed
+    case physicalEffort
+    case timeInDaylight
+    case crossCountrySkiingSpeed
+    case distanceCrossCountrySkiing
+    case distancePaddleSports
+    case paddleSportsSpeed
+    case distanceRowing
+    case rowingSpeed
+    case distanceSkatingSports
     case workoutEffortScore
-
+    case estimatedWorkoutEffortScore
+    case appleSleepingBreathingDisturbances
+}
+// MARK: - Identifier
+extension QuantityType {
+    /// The HealthKit identifier of the type; nil when the type is not available on the running OS
     public var identifier: String? {
         return original?.identifier
     }
 
-    public var original: HKObjectType? {
+    var original: HKObjectType? {
         switch self {
-        case .activeEnergyBurned:
-            return HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)
-        case .appleExerciseTime:
-            if #available(iOS 9.3, *) {
-                return HKObjectType.quantityType(forIdentifier: .appleExerciseTime)
-            }
-        case .appleMoveTime:
-            if #available(iOS 14.5, *) {
-                return HKObjectType.quantityType(forIdentifier: .appleMoveTime)
-            }
-        case .appleSleepingBreathingDisturbances:
-            if #available(iOS 18.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .appleSleepingBreathingDisturbances)
-            }
-        case .appleSleepingWristTemperature:
-            if #available(iOS 16.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .appleSleepingWristTemperature)
-            }
-        case .appleStandTime:
-            if #available(iOS 13.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .appleStandTime)
-            }
-        case .appleWalkingSteadiness:
-            if #available(iOS 15.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .appleWalkingSteadiness)
-            }
-        case .atrialFibrillationBurden:
-            if #available(iOS 16.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .atrialFibrillationBurden)
-            }
-        case .basalBodyTemperature:
-            if #available(iOS 9.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .basalBodyTemperature)
-            }
-        case .basalEnergyBurned:
-            return HKObjectType.quantityType(forIdentifier: .basalEnergyBurned)
-        case .bloodAlcoholContent:
-            return HKObjectType.quantityType(forIdentifier: .bloodAlcoholContent)
-        case .bloodGlucose:
-            return HKObjectType.quantityType(forIdentifier: .bloodGlucose)
-        case .bloodPressureDiastolic:
-            return HKObjectType.quantityType(forIdentifier: .bloodPressureDiastolic)
-        case .bloodPressureSystolic:
-            return HKObjectType.quantityType(forIdentifier: .bloodPressureSystolic)
-        case .bodyFatPercentage:
-            return HKObjectType.quantityType(forIdentifier: .bodyFatPercentage)
-        case .bodyMass:
-            return HKObjectType.quantityType(forIdentifier: .bodyMass)
+        case .heartRateVariabilitySDNN:
+            return HKObjectType.quantityType(forIdentifier: .heartRateVariabilitySDNN)
         case .bodyMassIndex:
             return HKObjectType.quantityType(forIdentifier: .bodyMassIndex)
+        case .bodyFatPercentage:
+            return HKObjectType.quantityType(forIdentifier: .bodyFatPercentage)
+        case .heartRate:
+            return HKObjectType.quantityType(forIdentifier: .heartRate)
+        case .respiratoryRate:
+            return HKObjectType.quantityType(forIdentifier: .respiratoryRate)
+        case .oxygenSaturation:
+            return HKObjectType.quantityType(forIdentifier: .oxygenSaturation)
         case .bodyTemperature:
             return HKObjectType.quantityType(forIdentifier: .bodyTemperature)
-        case .crossCountrySkiingSpeed:
-            if #available(iOS 18.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .crossCountrySkiingSpeed)
-            }
-        case .cyclingCadence:
-            if #available(iOS 17.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .cyclingCadence)
-            }
-        case .cyclingFunctionalThresholdPower:
-            if #available(iOS 17.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .cyclingFunctionalThresholdPower)
-            }
-        case .cyclingPower:
-            if #available(iOS 17.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .cyclingPower)
-            }
-        case .cyclingSpeed:
-            if #available(iOS 17.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .cyclingSpeed)
-            }
-        case .dietaryBiotin:
-            return HKObjectType.quantityType(forIdentifier: .dietaryBiotin)
-        case .dietaryCaffeine:
-            return HKObjectType.quantityType(forIdentifier: .dietaryCaffeine)
-        case .dietaryCalcium:
-            return HKObjectType.quantityType(forIdentifier: .dietaryCalcium)
-        case .dietaryCarbohydrates:
-            return HKObjectType.quantityType(forIdentifier: .dietaryCarbohydrates)
-        case .dietaryChloride:
-            return HKObjectType.quantityType(forIdentifier: .dietaryChloride)
-        case .dietaryCholesterol:
-            return HKObjectType.quantityType(forIdentifier: .dietaryCholesterol)
-        case .dietaryChromium:
-            return HKObjectType.quantityType(forIdentifier: .dietaryChromium)
-        case .dietaryCopper:
-            return HKObjectType.quantityType(forIdentifier: .dietaryCopper)
+        case .basalBodyTemperature:
+            return HKObjectType.quantityType(forIdentifier: .basalBodyTemperature)
+        case .bloodPressureSystolic:
+            return HKObjectType.quantityType(forIdentifier: .bloodPressureSystolic)
+        case .bloodPressureDiastolic:
+            return HKObjectType.quantityType(forIdentifier: .bloodPressureDiastolic)
+        case .bloodGlucose:
+            return HKObjectType.quantityType(forIdentifier: .bloodGlucose)
+        case .height:
+            return HKObjectType.quantityType(forIdentifier: .height)
+        case .bodyMass:
+            return HKObjectType.quantityType(forIdentifier: .bodyMass)
+        case .restingHeartRate:
+            return HKObjectType.quantityType(forIdentifier: .restingHeartRate)
+        case .vo2Max:
+            return HKObjectType.quantityType(forIdentifier: .vo2Max)
+        case .waistCircumference:
+            return HKObjectType.quantityType(forIdentifier: .waistCircumference)
+        case .stepCount:
+            return HKObjectType.quantityType(forIdentifier: .stepCount)
+        case .distanceSwimming:
+            return HKObjectType.quantityType(forIdentifier: .distanceSwimming)
+        case .distanceWalkingRunning:
+            return HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning)
+        case .distanceCycling:
+            return HKObjectType.quantityType(forIdentifier: .distanceCycling)
+        case .basalEnergyBurned:
+            return HKObjectType.quantityType(forIdentifier: .basalEnergyBurned)
+        case .activeEnergyBurned:
+            return HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)
+        case .flightsClimbed:
+            return HKObjectType.quantityType(forIdentifier: .flightsClimbed)
+        case .appleExerciseTime:
+            return HKObjectType.quantityType(forIdentifier: .appleExerciseTime)
         case .dietaryEnergyConsumed:
             return HKObjectType.quantityType(forIdentifier: .dietaryEnergyConsumed)
-        case .dietaryFatMonounsaturated:
-            return HKObjectType.quantityType(forIdentifier: .dietaryFatMonounsaturated)
-        case .dietaryFatPolyunsaturated:
-            return HKObjectType.quantityType(forIdentifier: .dietaryFatPolyunsaturated)
-        case .dietaryFatSaturated:
-            return HKObjectType.quantityType(forIdentifier: .dietaryFatSaturated)
-        case .dietaryFatTotal:
-            return HKObjectType.quantityType(forIdentifier: .dietaryFatTotal)
+        case .dietaryCarbohydrates:
+            return HKObjectType.quantityType(forIdentifier: .dietaryCarbohydrates)
         case .dietaryFiber:
             return HKObjectType.quantityType(forIdentifier: .dietaryFiber)
-        case .dietaryFolate:
-            return HKObjectType.quantityType(forIdentifier: .dietaryFolate)
-        case .dietaryIodine:
-            return HKObjectType.quantityType(forIdentifier: .dietaryIodine)
-        case .dietaryIron:
-            return HKObjectType.quantityType(forIdentifier: .dietaryIron)
-        case .dietaryMagnesium:
-            return HKObjectType.quantityType(forIdentifier: .dietaryMagnesium)
-        case .dietaryManganese:
-            return HKObjectType.quantityType(forIdentifier: .dietaryManganese)
-        case .dietaryMolybdenum:
-            return HKObjectType.quantityType(forIdentifier: .dietaryMolybdenum)
+        case .dietarySugar:
+            return HKObjectType.quantityType(forIdentifier: .dietarySugar)
+        case .dietaryFatTotal:
+            return HKObjectType.quantityType(forIdentifier: .dietaryFatTotal)
+        case .dietaryFatSaturated:
+            return HKObjectType.quantityType(forIdentifier: .dietaryFatSaturated)
+        case .dietaryProtein:
+            return HKObjectType.quantityType(forIdentifier: .dietaryProtein)
+        case .dietaryVitaminA:
+            return HKObjectType.quantityType(forIdentifier: .dietaryVitaminA)
+        case .dietaryThiamin:
+            return HKObjectType.quantityType(forIdentifier: .dietaryThiamin)
+        case .dietaryRiboflavin:
+            return HKObjectType.quantityType(forIdentifier: .dietaryRiboflavin)
         case .dietaryNiacin:
             return HKObjectType.quantityType(forIdentifier: .dietaryNiacin)
         case .dietaryPantothenicAcid:
             return HKObjectType.quantityType(forIdentifier: .dietaryPantothenicAcid)
-        case .dietaryPhosphorus:
-            return HKObjectType.quantityType(forIdentifier: .dietaryPhosphorus)
-        case .dietaryPotassium:
-            return HKObjectType.quantityType(forIdentifier: .dietaryPotassium)
-        case .dietaryProtein:
-            return HKObjectType.quantityType(forIdentifier: .dietaryProtein)
-        case .dietaryRiboflavin:
-            return HKObjectType.quantityType(forIdentifier: .dietaryRiboflavin)
-        case .dietarySelenium:
-            return HKObjectType.quantityType(forIdentifier: .dietarySelenium)
-        case .dietarySodium:
-            return HKObjectType.quantityType(forIdentifier: .dietarySodium)
-        case .dietarySugar:
-            return HKObjectType.quantityType(forIdentifier: .dietarySugar)
-        case .dietaryThiamin:
-            return HKObjectType.quantityType(forIdentifier: .dietaryThiamin)
-        case .dietaryVitaminA:
-            return HKObjectType.quantityType(forIdentifier: .dietaryVitaminA)
-        case .dietaryVitaminB12:
-            return HKObjectType.quantityType(forIdentifier: .dietaryVitaminB12)
         case .dietaryVitaminB6:
             return HKObjectType.quantityType(forIdentifier: .dietaryVitaminB6)
+        case .dietaryVitaminB12:
+            return HKObjectType.quantityType(forIdentifier: .dietaryVitaminB12)
         case .dietaryVitaminC:
             return HKObjectType.quantityType(forIdentifier: .dietaryVitaminC)
         case .dietaryVitaminD:
@@ -284,211 +225,219 @@ public enum QuantityType: Int, CaseIterable, SampleType {
             return HKObjectType.quantityType(forIdentifier: .dietaryVitaminE)
         case .dietaryVitaminK:
             return HKObjectType.quantityType(forIdentifier: .dietaryVitaminK)
-        case .dietaryWater:
-            if #available(iOS 9.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .dietaryWater)
-            }
+        case .dietaryFolate:
+            return HKObjectType.quantityType(forIdentifier: .dietaryFolate)
+        case .dietaryCalcium:
+            return HKObjectType.quantityType(forIdentifier: .dietaryCalcium)
+        case .dietaryIron:
+            return HKObjectType.quantityType(forIdentifier: .dietaryIron)
+        case .dietaryMagnesium:
+            return HKObjectType.quantityType(forIdentifier: .dietaryMagnesium)
+        case .dietaryPhosphorus:
+            return HKObjectType.quantityType(forIdentifier: .dietaryPhosphorus)
+        case .dietaryPotassium:
+            return HKObjectType.quantityType(forIdentifier: .dietaryPotassium)
+        case .dietarySodium:
+            return HKObjectType.quantityType(forIdentifier: .dietarySodium)
         case .dietaryZinc:
             return HKObjectType.quantityType(forIdentifier: .dietaryZinc)
-        case .distanceCrossCountrySkiing:
-            if #available(iOS 18.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .distanceCrossCountrySkiing)
-            }
-        case .distanceCycling:
-            return HKObjectType.quantityType(forIdentifier: .distanceCycling)
-        case .distanceDownhillSnowSports:
-            if #available(iOS 11.2, *) {
-                return HKObjectType.quantityType(forIdentifier: .distanceDownhillSnowSports)
-            }
-        case .distancePaddleSports:
-            if #available(iOS 18.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .distancePaddleSports)
-            }
-        case .distanceRowing:
-            if #available(iOS 18.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .distanceRowing)
-            }
-        case .distanceSkatingSports:
-            if #available(iOS 18.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .distanceSkatingSports)
-            }
-        case .distanceSwimming:
-            if #available(iOS 10.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .distanceSwimming)
-            }
-        case .distanceWalkingRunning:
-            return HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning)
+        case .dietaryIodine:
+            return HKObjectType.quantityType(forIdentifier: .dietaryIodine)
+        case .dietaryManganese:
+            return HKObjectType.quantityType(forIdentifier: .dietaryManganese)
+        case .dietaryWater:
+            return HKObjectType.quantityType(forIdentifier: .dietaryWater)
+        case .peakExpiratoryFlowRate:
+            return HKObjectType.quantityType(forIdentifier: .peakExpiratoryFlowRate)
+        case .leanBodyMass:
+            return HKObjectType.quantityType(forIdentifier: .leanBodyMass)
         case .distanceWheelchair:
-            if #available(iOS 10.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .distanceWheelchair)
-            }
+            return HKObjectType.quantityType(forIdentifier: .distanceWheelchair)
+        case .nikeFuel:
+            return HKObjectType.quantityType(forIdentifier: .nikeFuel)
+        case .pushCount:
+            return HKObjectType.quantityType(forIdentifier: .pushCount)
+        case .swimmingStrokeCount:
+            return HKObjectType.quantityType(forIdentifier: .swimmingStrokeCount)
+        case .distanceDownhillSnowSports:
+            return HKObjectType.quantityType(forIdentifier: .distanceDownhillSnowSports)
+        case .walkingHeartRateAverage:
+            return HKObjectType.quantityType(forIdentifier: .walkingHeartRateAverage)
+        case .peripheralPerfusionIndex:
+            return HKObjectType.quantityType(forIdentifier: .peripheralPerfusionIndex)
+        case .numberOfTimesFallen:
+            return HKObjectType.quantityType(forIdentifier: .numberOfTimesFallen)
         case .electrodermalActivity:
             return HKObjectType.quantityType(forIdentifier: .electrodermalActivity)
-        case .environmentalAudioExposure:
-            if #available(iOS 13.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .environmentalAudioExposure)
-            }
-        case .environmentalSoundReduction:
-            if #available(iOS 16.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .environmentalSoundReduction)
-            }
-        case .estimatedWorkoutEffortScore:
-            if #available(iOS 18.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .estimatedWorkoutEffortScore)
-            }
-        case .flightsClimbed:
-            return HKObjectType.quantityType(forIdentifier: .flightsClimbed)
-        case .forcedExpiratoryVolume1:
-            return HKObjectType.quantityType(forIdentifier: .forcedExpiratoryVolume1)
-        case .forcedVitalCapacity:
-            return HKObjectType.quantityType(forIdentifier: .forcedVitalCapacity)
-        case .headphoneAudioExposure:
-            if #available(iOS 13.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .headphoneAudioExposure)
-            }
-        case .heartRate:
-            return HKObjectType.quantityType(forIdentifier: .heartRate)
-        case .heartRateRecoveryOneMinute:
-            if #available(iOS 16.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .heartRateRecoveryOneMinute)
-            }
-        case .heartRateVariabilitySDNN:
-            if #available(iOS 11.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .heartRateVariabilitySDNN)
-            }
-        case .height:
-            return HKObjectType.quantityType(forIdentifier: .height)
         case .inhalerUsage:
             return HKObjectType.quantityType(forIdentifier: .inhalerUsage)
         case .insulinDelivery:
-            if #available(iOS 11.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .insulinDelivery)
-            }
-        case .leanBodyMass:
-            return HKObjectType.quantityType(forIdentifier: .leanBodyMass)
-        case .nikeFuel:
-            return HKObjectType.quantityType(forIdentifier: .nikeFuel)
-        case .numberOfAlcoholicBeverages:
-            if #available(iOS 15.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .numberOfAlcoholicBeverages)
-            }
-        case .numberOfTimesFallen:
-            return HKObjectType.quantityType(forIdentifier: .numberOfTimesFallen)
-        case .oxygenSaturation:
-            return HKObjectType.quantityType(forIdentifier: .oxygenSaturation)
-        case .paddleSportsSpeed:
-            if #available(iOS 18.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .paddleSportsSpeed)
-            }
-        case .peakExpiratoryFlowRate:
-            return HKObjectType.quantityType(forIdentifier: .peakExpiratoryFlowRate)
-        case .peripheralPerfusionIndex:
-            return HKObjectType.quantityType(forIdentifier: .peripheralPerfusionIndex)
-        case .physicalEffort:
-            if #available(iOS 17.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .physicalEffort)
-            }
-        case .pushCount:
-            if #available(iOS 10.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .pushCount)
-            }
-        case .respiratoryRate:
-            return HKObjectType.quantityType(forIdentifier: .respiratoryRate)
-        case .restingHeartRate:
-            if #available(iOS 11.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .restingHeartRate)
-            }
-        case .rowingSpeed:
-            if #available(iOS 18.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .rowingSpeed)
-            }
-        case .runningGroundContactTime:
-            if #available(iOS 16.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .runningGroundContactTime)
-            }
-        case .runningPower:
-            if #available(iOS 16.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .runningPower)
-            }
-        case .runningSpeed:
-            if #available(iOS 16.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .runningSpeed)
+            return HKObjectType.quantityType(forIdentifier: .insulinDelivery)
+        case .bloodAlcoholContent:
+            return HKObjectType.quantityType(forIdentifier: .bloodAlcoholContent)
+        case .forcedVitalCapacity:
+            return HKObjectType.quantityType(forIdentifier: .forcedVitalCapacity)
+        case .forcedExpiratoryVolume1:
+            return HKObjectType.quantityType(forIdentifier: .forcedExpiratoryVolume1)
+        case .dietaryFatPolyunsaturated:
+            return HKObjectType.quantityType(forIdentifier: .dietaryFatPolyunsaturated)
+        case .dietaryFatMonounsaturated:
+            return HKObjectType.quantityType(forIdentifier: .dietaryFatMonounsaturated)
+        case .dietaryCholesterol:
+            return HKObjectType.quantityType(forIdentifier: .dietaryCholesterol)
+        case .dietaryBiotin:
+            return HKObjectType.quantityType(forIdentifier: .dietaryBiotin)
+        case .dietarySelenium:
+            return HKObjectType.quantityType(forIdentifier: .dietarySelenium)
+        case .dietaryCopper:
+            return HKObjectType.quantityType(forIdentifier: .dietaryCopper)
+        case .dietaryChromium:
+            return HKObjectType.quantityType(forIdentifier: .dietaryChromium)
+        case .dietaryMolybdenum:
+            return HKObjectType.quantityType(forIdentifier: .dietaryMolybdenum)
+        case .dietaryChloride:
+            return HKObjectType.quantityType(forIdentifier: .dietaryChloride)
+        case .dietaryCaffeine:
+            return HKObjectType.quantityType(forIdentifier: .dietaryCaffeine)
+        case .uvExposure:
+            return HKObjectType.quantityType(forIdentifier: .uvExposure)
+        case .environmentalAudioExposure:
+            return HKObjectType.quantityType(forIdentifier: .environmentalAudioExposure)
+        case .headphoneAudioExposure:
+            return HKObjectType.quantityType(forIdentifier: .headphoneAudioExposure)
+        case .appleStandTime:
+            return HKObjectType.quantityType(forIdentifier: .appleStandTime)
+        case .walkingSpeed:
+            return HKObjectType.quantityType(forIdentifier: .walkingSpeed)
+        case .walkingDoubleSupportPercentage:
+            return HKObjectType.quantityType(forIdentifier: .walkingDoubleSupportPercentage)
+        case .walkingAsymmetryPercentage:
+            return HKObjectType.quantityType(forIdentifier: .walkingAsymmetryPercentage)
+        case .walkingStepLength:
+            return HKObjectType.quantityType(forIdentifier: .walkingStepLength)
+        case .sixMinuteWalkTestDistance:
+            return HKObjectType.quantityType(forIdentifier: .sixMinuteWalkTestDistance)
+        case .stairAscentSpeed:
+            return HKObjectType.quantityType(forIdentifier: .stairAscentSpeed)
+        case .stairDescentSpeed:
+            return HKObjectType.quantityType(forIdentifier: .stairDescentSpeed)
+        case .appleMoveTime:
+            return HKObjectType.quantityType(forIdentifier: .appleMoveTime)
+        case .appleWalkingSteadiness:
+            return HKObjectType.quantityType(forIdentifier: .appleWalkingSteadiness)
+        case .appleSleepingWristTemperature:
+            if #available(iOS 16.0, watchOS 9.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .appleSleepingWristTemperature)
             }
         case .runningStrideLength:
-            if #available(iOS 16.0, *) {
+            if #available(iOS 16.0, watchOS 9.0, *) {
                 return HKObjectType.quantityType(forIdentifier: .runningStrideLength)
             }
         case .runningVerticalOscillation:
-            if #available(iOS 16.0, *) {
+            if #available(iOS 16.0, watchOS 9.0, *) {
                 return HKObjectType.quantityType(forIdentifier: .runningVerticalOscillation)
             }
-        case .sixMinuteWalkTestDistance:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .sixMinuteWalkTestDistance)
+        case .runningGroundContactTime:
+            if #available(iOS 16.0, watchOS 9.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .runningGroundContactTime)
             }
-        case .stairAscentSpeed:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .stairAscentSpeed)
+        case .runningPower:
+            if #available(iOS 16.0, watchOS 9.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .runningPower)
             }
-        case .stairDescentSpeed:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .stairDescentSpeed)
+        case .runningSpeed:
+            if #available(iOS 16.0, watchOS 9.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .runningSpeed)
             }
-        case .stepCount:
-            return HKObjectType.quantityType(forIdentifier: .stepCount)
-        case .swimmingStrokeCount:
-            if #available(iOS 10.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .swimmingStrokeCount)
+        case .heartRateRecoveryOneMinute:
+            if #available(iOS 16.0, watchOS 9.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .heartRateRecoveryOneMinute)
             }
-        case .timeInDaylight:
-            if #available(iOS 17.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .timeInDaylight)
+        case .numberOfAlcoholicBeverages:
+            return HKObjectType.quantityType(forIdentifier: .numberOfAlcoholicBeverages)
+        case .atrialFibrillationBurden:
+            if #available(iOS 16.0, watchOS 9.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .atrialFibrillationBurden)
             }
         case .underwaterDepth:
-            if #available(iOS 16.0, *) {
+            if #available(iOS 16.0, watchOS 9.0, *) {
                 return HKObjectType.quantityType(forIdentifier: .underwaterDepth)
             }
-        case .uvExposure:
-            if #available(iOS 9.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .uvExposure)
-            }
-        case .vo2Max:
-            if #available(iOS 11.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .vo2Max)
-            }
-        case .walkingAsymmetryPercentage:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .walkingAsymmetryPercentage)
-            }
-        case .walkingDoubleSupportPercentage:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .walkingDoubleSupportPercentage)
-            }
-        case .walkingHeartRateAverage:
-            if #available(iOS 11.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .walkingHeartRateAverage)
-            }
-        case .walkingSpeed:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .walkingSpeed)
-            }
-        case .walkingStepLength:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .walkingStepLength)
-            }
-        case .waistCircumference:
-            if #available(iOS 11.0, *) {
-                return HKObjectType.quantityType(forIdentifier: .waistCircumference)
-            }
         case .waterTemperature:
-            if #available(iOS 16.0, *) {
+            if #available(iOS 16.0, watchOS 9.0, *) {
                 return HKObjectType.quantityType(forIdentifier: .waterTemperature)
             }
+        case .environmentalSoundReduction:
+            if #available(iOS 16.0, watchOS 9.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .environmentalSoundReduction)
+            }
+        case .cyclingCadence:
+            if #available(iOS 17.0, watchOS 10.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .cyclingCadence)
+            }
+        case .cyclingFunctionalThresholdPower:
+            if #available(iOS 17.0, watchOS 10.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .cyclingFunctionalThresholdPower)
+            }
+        case .cyclingPower:
+            if #available(iOS 17.0, watchOS 10.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .cyclingPower)
+            }
+        case .cyclingSpeed:
+            if #available(iOS 17.0, watchOS 10.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .cyclingSpeed)
+            }
+        case .physicalEffort:
+            if #available(iOS 17.0, watchOS 10.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .physicalEffort)
+            }
+        case .timeInDaylight:
+            if #available(iOS 17.0, watchOS 10.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .timeInDaylight)
+            }
+        case .crossCountrySkiingSpeed:
+            if #available(iOS 18.0, watchOS 11.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .crossCountrySkiingSpeed)
+            }
+        case .distanceCrossCountrySkiing:
+            if #available(iOS 18.0, watchOS 11.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .distanceCrossCountrySkiing)
+            }
+        case .distancePaddleSports:
+            if #available(iOS 18.0, watchOS 11.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .distancePaddleSports)
+            }
+        case .paddleSportsSpeed:
+            if #available(iOS 18.0, watchOS 11.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .paddleSportsSpeed)
+            }
+        case .distanceRowing:
+            if #available(iOS 18.0, watchOS 11.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .distanceRowing)
+            }
+        case .rowingSpeed:
+            if #available(iOS 18.0, watchOS 11.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .rowingSpeed)
+            }
+        case .distanceSkatingSports:
+            if #available(iOS 18.0, watchOS 11.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .distanceSkatingSports)
+            }
         case .workoutEffortScore:
-            if #available(iOS 18.0, *) {
+            if #available(iOS 18.0, watchOS 11.0, *) {
                 return HKObjectType.quantityType(forIdentifier: .workoutEffortScore)
+            }
+        case .estimatedWorkoutEffortScore:
+            if #available(iOS 18.0, watchOS 11.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .estimatedWorkoutEffortScore)
+            }
+        case .appleSleepingBreathingDisturbances:
+            if #available(iOS 18.0, watchOS 11.0, *) {
+                return HKObjectType.quantityType(forIdentifier: .appleSleepingBreathingDisturbances)
             }
         }
         return nil
     }
 }
+// MARK: - HealthKitObjectTypeConvertible
+extension QuantityType: HealthKitObjectTypeConvertible {}

@@ -7,55 +7,36 @@
 
 import HealthKit
 
-public extension Dictionary where Key == String, Value == NSPredicate {
-    var sampleTypePredicates: [HKSampleType: NSPredicate] {
+extension Dictionary where Key == String, Value == NSPredicate {
+    /// The predicates by sample type; an identifier naming no sample type throws HealthKitError.invalidType
+    func sampleTypePredicates() throws -> [HKSampleType: NSPredicate] {
         var samplePredicates = [HKSampleType: NSPredicate]()
         for (key, value) in self {
-            if let type = try? QuantityType.make(from: key)
-                .original as? HKSampleType {
-                samplePredicates[type] = value
+            guard let type = key.objectType?.hkObjectType as? HKSampleType else {
+                throw HealthKitError.invalidType("\(key) is not a sample type identifier")
             }
-            if let type = try? CategoryType.make(from: key)
-                .original as? HKSampleType {
-                samplePredicates[type] = value
-            }
-            if let type = try? CharacteristicType.make(from: key)
-                .original as? HKSampleType {
-                samplePredicates[type] = value
-            }
-            if let type = try? SeriesType.make(from: key)
-                .original as? HKSampleType {
-                samplePredicates[type] = value
-            }
-            if let type = try? CorrelationType.make(from: key)
-                .original as? HKSampleType {
-                samplePredicates[type] = value
-            }
-            if let type = try? DocumentType.make(from: key)
-                .original as? HKSampleType {
-                samplePredicates[type] = value
-            }
-            if let type = try? ActivitySummaryType.make(from: key)
-                .original as? HKSampleType {
-                samplePredicates[type] = value
-            }
-            if let type = try? WorkoutType.make(from: key)
-                .original as? HKSampleType {
-                samplePredicates[type] = value
-            }
-            if #available(iOS 14.0, *) {
-                if let type = try? ElectrocardiogramType.make(from: key)
-                    .original as? HKSampleType {
-                    samplePredicates[type] = value
-                }
-            }
+            samplePredicates[type] = value
         }
         return samplePredicates
     }
 }
 
-public extension Dictionary where Key == String, Value == Any {
+extension Dictionary where Key == String, Value == Any {
+    /// The `uuid` a payload dictionary carries, or a new one when it carries none
+    var payloadUUID: String {
+        return self["uuid"] as? String ?? UUID().uuidString
+    }
+    /// The number at the key as an **Int**, whichever numeric type the dictionary holds
+    func int(_ key: String) -> Int? {
+        return (self[key] as? NSNumber).map(Int.init(truncating:))
+    }
+    /// The number at the key as a **Bool**, whether the dictionary holds a Bool or 0 / 1
+    func bool(_ key: String) -> Bool? {
+        return (self[key] as? NSNumber)?.boolValue
+    }
+    /// HealthKit metadata as **Metadata**. A value no **Metadata.Value** can express is skipped on its own,
+    /// so one unreadable metadata field doesn't hide the sample it describes (ADR 0002)
     var asMetadata: Metadata? {
-        try? Metadata.make(from: self)
+        return Metadata(compactMapValues { Metadata.Value($0) })
     }
 }

@@ -13,17 +13,20 @@ import HealthKit
 public enum VisionPrescriptionType: Int, CaseIterable, SampleType {
     case visionPrescription
 
+    /// The HealthKit identifier of the type; nil when the type is not available on the running OS
     public var identifier: String? {
         return original?.identifier
     }
 
-    public var original: HKObjectType? {
+    var original: HKObjectType? {
         switch self {
         case .visionPrescription:
-            if #available(iOS 16.0, *) {
+            if #available(iOS 16.0, watchOS 9.0, *) {
                 return HKObjectType.visionPrescriptionType()
             }
         }
         return nil
     }
 }
+// MARK: - HealthKitObjectTypeConvertible
+extension VisionPrescriptionType: HealthKitObjectTypeConvertible {}

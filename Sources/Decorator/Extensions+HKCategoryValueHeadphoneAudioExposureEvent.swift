@@ -7,12 +7,12 @@
 
 import HealthKit
 
-@available(iOS 14.2, *)
-extension HKCategoryValueHeadphoneAudioExposureEvent: @retroactive CustomStringConvertible {
-    public var description: String {
+extension HKCategoryValueHeadphoneAudioExposureEvent {
+    /// Name of the value in payload strings
+    var label: String {
         "HKCategoryValueHeadphoneAudioExposureEvent"
     }
-    public var detail: String {
+    var detail: String {
         switch self {
         case .sevenDayLimit:
             return "Seven Day Limit"
@@ -21,3 +21,5 @@ extension HKCategoryValueHeadphoneAudioExposureEvent: @retroactive CustomStringC
         }
     }
 }
+// MARK: - CategoryValueDescribable
+extension HKCategoryValueHeadphoneAudioExposureEvent: CategoryValueDescribable {}

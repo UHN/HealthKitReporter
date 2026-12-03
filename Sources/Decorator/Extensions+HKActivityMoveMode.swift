@@ -7,16 +7,16 @@
 
 import HealthKit
 
-@available(iOS 14.0, *)
-extension HKActivityMoveMode: @retroactive CustomStringConvertible {
-    public var description: String {
+extension HKActivityMoveMode {
+    /// Name of the value in payload strings
+    var label: String {
         switch self {
         case .activeEnergy:
             return "Active energy"
         case .appleMoveTime:
             return "Apple move time"
         @unknown default:
-            fatalError()
+            return "Unknown"
         }
     }
 }

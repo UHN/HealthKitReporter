@@ -18,7 +18,12 @@ public enum CharacteristicType: Int, CaseIterable, ObjectType {
     case wheelchairUse
     case activityMoveMode
 
-    public var original: HKObjectType? {
+    /// The HealthKit identifier of the type; nil when the type is not available on the running OS
+    public var identifier: String? {
+        return original?.identifier
+    }
+
+    var original: HKObjectType? {
         switch self {
         case .fitzpatrickSkinType:
             return  HKObjectType.characteristicType(forIdentifier: .fitzpatrickSkinType)
@@ -29,17 +34,11 @@ public enum CharacteristicType: Int, CaseIterable, ObjectType {
         case .biologicalSex:
             return HKObjectType.characteristicType(forIdentifier: .biologicalSex)
         case .wheelchairUse:
-            if #available(iOS 10.0, *) {
-                return HKObjectType.characteristicType(forIdentifier: .wheelchairUse)
-            } else {
-                return nil
-            }
+            return HKObjectType.characteristicType(forIdentifier: .wheelchairUse)
         case .activityMoveMode:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.characteristicType(forIdentifier: .activityMoveMode)
-            } else {
-                return nil
-            }
+            return HKObjectType.characteristicType(forIdentifier: .activityMoveMode)
         }
     }
 }
+// MARK: - HealthKitObjectTypeConvertible
+extension CharacteristicType: HealthKitObjectTypeConvertible {}

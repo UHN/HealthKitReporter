@@ -7,12 +7,12 @@
 
 import HealthKit
 
-@available(iOS 13.6, *)
-extension HKCategoryValuePresence: @retroactive CustomStringConvertible {
-    public var description: String {
-        String(describing: self)
+extension HKCategoryValuePresence {
+    /// Name of the value in payload strings
+    var label: String {
+        "HKCategoryValuePresence"
     }
-    public var detail: String {
+    var detail: String {
         switch self {
         case .present:
             return "Present"
@@ -23,3 +23,5 @@ extension HKCategoryValuePresence: @retroactive CustomStringConvertible {
         }
     }
 }
+// MARK: - CategoryValueDescribable
+extension HKCategoryValuePresence: CategoryValueDescribable {}

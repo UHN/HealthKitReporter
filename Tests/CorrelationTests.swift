@@ -1,11 +1,12 @@
 //
 //  CorrelationTests.swift
-//  
+//  HealthKitReporter
 //
 //  Created by Kachalov, Victor on 03.09.21.
 //
 
 import XCTest
+import HealthKit
 import HealthKitReporter
 
 class CorrelationTests: XCTestCase {
@@ -98,7 +99,10 @@ class CorrelationTests: XCTestCase {
         XCTAssertEqual(decoded.sourceRevision.operatingSystem.minorVersion, 1)
         XCTAssertEqual(decoded.sourceRevision.operatingSystem.patchVersion, 1)
         XCTAssertEqual(decoded.harmonized.quantitySamples.count, 2)
-        XCTAssertEqual(decoded.harmonized.quantitySamples[0].identifier, "HKQuantityTypeIdentifierBloodPressureSystolic")
+        XCTAssertEqual(
+            decoded.harmonized.quantitySamples[0].identifier,
+            "HKQuantityTypeIdentifierBloodPressureSystolic"
+        )
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].startTimestamp, 1626884800)
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].endTimestamp, 1626884800 + 60)
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].device?.name, "Guy's iPhone")
@@ -110,7 +114,10 @@ class CorrelationTests: XCTestCase {
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].device?.localIdentifier, "some_3")
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].device?.udiDeviceIdentifier, "some_4")
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].sourceRevision.source.name, "mySource")
-        XCTAssertEqual(decoded.harmonized.quantitySamples[0].sourceRevision.source.bundleIdentifier, "com.kvs.hkreporter")
+        XCTAssertEqual(
+            decoded.harmonized.quantitySamples[0].sourceRevision.source.bundleIdentifier,
+            "com.kvs.hkreporter"
+        )
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].sourceRevision.version, "1.0.0")
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].sourceRevision.productType, "CocoaPod")
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].sourceRevision.systemVersion, "1.0.0.0")
@@ -120,7 +127,10 @@ class CorrelationTests: XCTestCase {
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].harmonized.value, 123)
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].harmonized.unit, "mmHg")
         XCTAssertEqual(decoded.harmonized.quantitySamples[0].harmonized.metadata, ["you": "saved it"])
-        XCTAssertEqual(decoded.harmonized.quantitySamples[1].identifier, "HKQuantityTypeIdentifierBloodPressureDiastolic")
+        XCTAssertEqual(
+            decoded.harmonized.quantitySamples[1].identifier,
+            "HKQuantityTypeIdentifierBloodPressureDiastolic"
+        )
         XCTAssertEqual(decoded.harmonized.quantitySamples[1].startTimestamp, 1626884800)
         XCTAssertEqual(decoded.harmonized.quantitySamples[1].endTimestamp, 1626884800 + 60)
         XCTAssertEqual(decoded.harmonized.quantitySamples[1].device?.name, "Guy's iPhone")
@@ -132,7 +142,10 @@ class CorrelationTests: XCTestCase {
         XCTAssertEqual(decoded.harmonized.quantitySamples[1].device?.localIdentifier, "some_3")
         XCTAssertEqual(decoded.harmonized.quantitySamples[1].device?.udiDeviceIdentifier, "some_4")
         XCTAssertEqual(decoded.harmonized.quantitySamples[1].sourceRevision.source.name, "mySource")
-        XCTAssertEqual(decoded.harmonized.quantitySamples[1].sourceRevision.source.bundleIdentifier, "com.kvs.hkreporter")
+        XCTAssertEqual(
+            decoded.harmonized.quantitySamples[1].sourceRevision.source.bundleIdentifier,
+            "com.kvs.hkreporter"
+        )
         XCTAssertEqual(decoded.harmonized.quantitySamples[1].sourceRevision.version, "1.0.0")
         XCTAssertEqual(decoded.harmonized.quantitySamples[1].sourceRevision.productType, "CocoaPod")
         XCTAssertEqual(decoded.harmonized.quantitySamples[1].sourceRevision.systemVersion, "1.0.0.0")
@@ -282,7 +295,10 @@ class CorrelationTests: XCTestCase {
         XCTAssertEqual(sut.sourceRevision.operatingSystem.minorVersion, 1)
         XCTAssertEqual(sut.sourceRevision.operatingSystem.patchVersion, 1)
         XCTAssertEqual(sut.harmonized.quantitySamples.count, 2)
-        XCTAssertEqual(sut.harmonized.quantitySamples[0].identifier, "HKQuantityTypeIdentifierBloodPressureSystolic")
+        XCTAssertEqual(
+            sut.harmonized.quantitySamples[0].identifier,
+            "HKQuantityTypeIdentifierBloodPressureSystolic"
+        )
         XCTAssertEqual(sut.harmonized.quantitySamples[0].startTimestamp, 1653657145.998812, accuracy: epsilon)
         XCTAssertEqual(sut.harmonized.quantitySamples[0].endTimestamp, 1653657205.998812, accuracy: epsilon)
         XCTAssertEqual(sut.harmonized.quantitySamples[0].device?.name, "Guy's iPhone")
@@ -294,7 +310,10 @@ class CorrelationTests: XCTestCase {
         XCTAssertEqual(sut.harmonized.quantitySamples[0].device?.localIdentifier, "some_3")
         XCTAssertEqual(sut.harmonized.quantitySamples[0].device?.udiDeviceIdentifier, "some_4")
         XCTAssertEqual(sut.harmonized.quantitySamples[0].sourceRevision.source.name, "mySource")
-        XCTAssertEqual(sut.harmonized.quantitySamples[0].sourceRevision.source.bundleIdentifier, "com.kvs.hkreporter")
+        XCTAssertEqual(
+            sut.harmonized.quantitySamples[0].sourceRevision.source.bundleIdentifier,
+            "com.kvs.hkreporter"
+        )
         XCTAssertEqual(sut.harmonized.quantitySamples[0].sourceRevision.version, "1.0.0")
         XCTAssertEqual(sut.harmonized.quantitySamples[0].sourceRevision.productType, "CocoaPod")
         XCTAssertEqual(sut.harmonized.quantitySamples[0].sourceRevision.systemVersion, "1.0.0.0")
@@ -304,7 +323,10 @@ class CorrelationTests: XCTestCase {
         XCTAssertEqual(sut.harmonized.quantitySamples[0].harmonized.value, 123)
         XCTAssertEqual(sut.harmonized.quantitySamples[0].harmonized.unit, "mmHg")
         XCTAssertEqual(sut.harmonized.quantitySamples[0].harmonized.metadata, ["you": "saved it"])
-        XCTAssertEqual(sut.harmonized.quantitySamples[1].identifier, "HKQuantityTypeIdentifierBloodPressureDiastolic")
+        XCTAssertEqual(
+            sut.harmonized.quantitySamples[1].identifier,
+            "HKQuantityTypeIdentifierBloodPressureDiastolic"
+        )
         XCTAssertEqual(sut.harmonized.quantitySamples[1].startTimestamp, 1653657145.998812, accuracy: epsilon)
         XCTAssertEqual(sut.harmonized.quantitySamples[1].endTimestamp, 1653657205.998812, accuracy: epsilon)
         XCTAssertEqual(sut.harmonized.quantitySamples[1].device?.name, "Guy's iPhone")
@@ -316,7 +338,10 @@ class CorrelationTests: XCTestCase {
         XCTAssertEqual(sut.harmonized.quantitySamples[1].device?.localIdentifier, "some_3")
         XCTAssertEqual(sut.harmonized.quantitySamples[1].device?.udiDeviceIdentifier, "some_4")
         XCTAssertEqual(sut.harmonized.quantitySamples[1].sourceRevision.source.name, "mySource")
-        XCTAssertEqual(sut.harmonized.quantitySamples[1].sourceRevision.source.bundleIdentifier, "com.kvs.hkreporter")
+        XCTAssertEqual(
+            sut.harmonized.quantitySamples[1].sourceRevision.source.bundleIdentifier,
+            "com.kvs.hkreporter"
+        )
         XCTAssertEqual(sut.harmonized.quantitySamples[1].sourceRevision.version, "1.0.0")
         XCTAssertEqual(sut.harmonized.quantitySamples[1].sourceRevision.productType, "CocoaPod")
         XCTAssertEqual(sut.harmonized.quantitySamples[1].sourceRevision.systemVersion, "1.0.0.0")
@@ -328,5 +353,82 @@ class CorrelationTests: XCTestCase {
         XCTAssertEqual(sut.harmonized.quantitySamples[1].harmonized.metadata, ["you": "saved it"])
         XCTAssertEqual(sut.harmonized.categorySamples.count, 0)
         XCTAssertEqual(sut.harmonized.metadata, ["you": "saved it"])
+    }
+}
+// MARK: - Payload
+extension CorrelationTests {
+    private var harmonizedDictionary: [String: Any] {
+        return [
+            "quantitySamples": [],
+            "categorySamples": [],
+            "metadata": [
+                "HKWasUserEntered": "1"
+            ]
+        ]
+    }
+    private var dictionary: [String: Any] {
+        return [
+            "identifier": "HKCorrelationTypeIdentifierBloodPressure",
+            "startTimestamp": startTimestamp,
+            "endTimestamp": endTimestamp,
+            "device": deviceDictionary,
+            "sourceRevision": sourceRevisionDictionary,
+            "harmonized": harmonizedDictionary
+        ]
+    }
+    func testCreateFromInvalidDictionary() throws {
+        assertEachKeyIsRequired(
+            ["identifier", "startTimestamp", "endTimestamp", "sourceRevision", "harmonized"],
+            in: dictionary,
+            make: Correlation.make
+        )
+        assertEachKeyIsRequired(
+            ["quantitySamples", "categorySamples"],
+            in: harmonizedDictionary,
+            make: Correlation.Harmonized.make
+        )
+    }
+    func testCreateFromDictionaryWithoutDevice() throws {
+        var dictionary = dictionary
+        dictionary.removeValue(forKey: "device")
+        let sut = try Correlation.make(from: dictionary)
+        XCTAssertNil(sut.device)
+        XCTAssertTrue(sut.harmonized.quantitySamples.isEmpty)
+        XCTAssertTrue(sut.harmonized.categorySamples.isEmpty)
+        XCTAssertEqual(sut.harmonized.metadata, ["HKWasUserEntered": "1"])
+    }
+    func testCopyWithNoArgumentsKeepsAllFields() throws {
+        let sut = try Correlation.make(from: dictionary)
+        XCTAssertEqual(try json(sut.copyWith()), try json(sut))
+        XCTAssertEqual(try json(sut.harmonized.copyWith()), try json(sut.harmonized))
+    }
+    func testCopyWithChangesOnlyGivenField() throws {
+        let sut = try Correlation.make(from: dictionary)
+        let copy = sut.copyWith(identifier: "HKCorrelationTypeIdentifierFood")
+        XCTAssertEqual(copy.identifier, "HKCorrelationTypeIdentifierFood")
+        XCTAssertEqual(
+            try json(copy, excluding: ["identifier"]),
+            try json(sut, excluding: ["identifier"])
+        )
+        let harmonized = sut.harmonized.copyWith(metadata: ["HKWasUserEntered": "0"])
+        XCTAssertEqual(harmonized.metadata, ["HKWasUserEntered": "0"])
+        XCTAssertEqual(
+            try json(harmonized, excluding: ["metadata"]),
+            try json(sut.harmonized, excluding: ["metadata"])
+        )
+    }
+}
+// MARK: - Factory
+extension CorrelationTests {
+}
+
+// MARK: - Identity
+extension CorrelationTests {
+    func testCreateFromDictionaryKeepsUUID() throws {
+        try assertMakeKeepsUUID(from: dictionary, make: Correlation.make)
+    }
+    func testCopyWithKeepsUUID() throws {
+        let sut = try Correlation.make(from: dictionary)
+        XCTAssertEqual(sut.copyWith(startTimestamp: 1).uuid, sut.uuid)
     }
 }

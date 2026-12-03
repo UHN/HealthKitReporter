@@ -1,6 +1,6 @@
 //
 //  HeartbeatSeriesTests.swift
-//  
+//  HealthKitReporter
 //
 //  Created by Kachalov, Victor on 03.09.21.
 //
@@ -262,7 +262,10 @@ class HeartbeatSeriesTests: XCTestCase {
         XCTAssertEqual(sut.device?.hardwareVersion, "Watch6,1")
         XCTAssertEqual(sut.device?.softwareVersion, "8.0.1")
         XCTAssertEqual(sut.sourceRevision.source.name, "Apple Watch von Victor")
-        XCTAssertEqual(sut.sourceRevision.source.bundleIdentifier, "com.apple.health.9482C212-CB6B-4949-A400-E448CCA82CEF")
+        XCTAssertEqual(
+            sut.sourceRevision.source.bundleIdentifier,
+            "com.apple.health.9482C212-CB6B-4949-A400-E448CCA82CEF"
+        )
         XCTAssertEqual(sut.sourceRevision.version, "8.0.1")
         XCTAssertEqual(sut.sourceRevision.productType, "Watch6,1")
         XCTAssertEqual(sut.sourceRevision.systemVersion, "8.0.1")
@@ -281,5 +284,106 @@ class HeartbeatSeriesTests: XCTestCase {
         XCTAssertEqual(sut.harmonized.measurements.last?.done, true)
         XCTAssertEqual(sut.harmonized.measurements.last?.timeSinceSeriesStart, 58.109375)
         XCTAssertEqual(sut.harmonized.metadata, ["HKAlgorithmVersion" : "1"])
+    }
+}
+// MARK: - Payload
+extension HeartbeatSeriesTests {
+    private var measurementDictionary: [String: Any] {
+        return [
+            "timeSinceSeriesStart": 0.5,
+            "precededByGap": false,
+            "done": true
+        ]
+    }
+    private var harmonizedDictionary: [String: Any] {
+        return [
+            "count": 1,
+            "measurements": [measurementDictionary],
+            "metadata": [
+                "HKWasUserEntered": "1"
+            ]
+        ]
+    }
+    private var dictionary: [String: Any] {
+        return [
+            "identifier": "HKDataTypeIdentifierHeartbeatSeries",
+            "startTimestamp": startTimestamp,
+            "endTimestamp": endTimestamp,
+            "device": deviceDictionary,
+            "sourceRevision": sourceRevisionDictionary,
+            "harmonized": harmonizedDictionary
+        ]
+    }
+    func testCreateFromInvalidDictionary() throws {
+        assertEachKeyIsRequired(
+            ["identifier", "startTimestamp", "endTimestamp", "sourceRevision", "harmonized"],
+            in: dictionary,
+            make: HeartbeatSeries.make
+        )
+        assertEachKeyIsRequired(
+            ["count", "measurements"],
+            in: harmonizedDictionary,
+            make: HeartbeatSeries.Harmonized.make
+        )
+        assertEachKeyIsRequired(
+            ["timeSinceSeriesStart", "precededByGap", "done"],
+            in: measurementDictionary,
+            make: HeartbeatSeries.Measurement.make
+        )
+    }
+    func testCreateFromDictionaryWithoutDevice() throws {
+        var dictionary = dictionary
+        dictionary.removeValue(forKey: "device")
+        let sut = try HeartbeatSeries.make(from: dictionary)
+        XCTAssertNil(sut.device)
+    }
+    func testCollectMeasurementsRejectsNonDictionaryElements() throws {
+        assertInvalidValue(try HeartbeatSeries.Measurement.collect(from: [measurementDictionary, "invalid"]))
+        let sut = try HeartbeatSeries.Measurement.collect(
+            from: [measurementDictionary, measurementDictionary]
+        )
+        XCTAssertEqual(sut.count, 2)
+        XCTAssertEqual(sut[0].timeSinceSeriesStart, 0.5, accuracy: 0.001)
+        XCTAssertFalse(sut[0].precededByGap)
+        XCTAssertTrue(sut[0].done)
+    }
+    func testCollectMeasurementsThrowsOnInvalidDictionary() throws {
+        assertInvalidValue(
+            try HeartbeatSeries.Measurement.collect(from: [measurementDictionary, ["done": true]])
+        )
+    }
+    func testCopyWithNoArgumentsKeepsAllFields() throws {
+        let sut = try HeartbeatSeries.make(from: dictionary)
+        XCTAssertEqual(try json(sut.harmonized.copyWith()), try json(sut.harmonized))
+    }
+    func testCopyWithChangesOnlyGivenField() throws {
+        let sut = try HeartbeatSeries.make(from: dictionary)
+        let harmonized = sut.harmonized.copyWith(count: 2)
+        XCTAssertEqual(harmonized.count, 2)
+        XCTAssertEqual(
+            try json(harmonized, excluding: ["count"]),
+            try json(sut.harmonized, excluding: ["count"])
+        )
+    }
+}
+
+// MARK: - Identity
+extension HeartbeatSeriesTests {
+    func testCreateFromDictionaryKeepsUUID() throws {
+        try assertMakeKeepsUUID(from: dictionary, make: HeartbeatSeries.make)
+    }
+    func testCopyWithKeepsUUID() throws {
+        let sut = try HeartbeatSeries.make(from: dictionary)
+        XCTAssertEqual(sut.copyWith(startTimestamp: 1).uuid, sut.uuid)
+    }
+}
+// MARK: - Numbers
+extension HeartbeatSeriesTests {
+    func testCreateMeasurementFromNumericBooleans() throws {
+        let sut = try HeartbeatSeries.Measurement.make(
+            from: ["timeSinceSeriesStart": 0.5, "precededByGap": 0, "done": 1]
+        )
+        XCTAssertFalse(sut.precededByGap)
+        XCTAssertTrue(sut.done)
     }
 }

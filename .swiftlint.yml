@@ -7,9 +7,11 @@ opt_in_rules: # some rules are only opt-in
   # Find all the available rules by running:
   # swiftlint rules
 included: # paths to include during linting. `--path` is ignored if present.
-  - HealthKitReporter
+  - Sources
+  - Tests
+  - Example
 excluded: # paths to ignore during linting. Takes precedence over `included`.
-  - Carthage
+  - .build
 analyzer_rules: # Rules run by `swiftlint analyze` (experimental)
   - explicit_self
 
@@ -21,6 +23,9 @@ force_try:
 # rules that have both warning and error levels, can set just the warning level
 # implicitly
 line_length: 110
+# exhaustive switches over library enums list every case, so their cases do not add complexity
+cyclomatic_complexity:
+  ignores_case_statements: true
 # they can set both implicitly with an array
 type_body_length:
   - 300 # warning
@@ -48,3 +53,15 @@ identifier_name:
     - URL
     - GlobalAPIKey
 reporter: "xcode" # reporter type (xcode, json, csv, checkstyle, junit, html, emoji, sonarqube, markdown)
+
+custom_rules:
+  no_public_healthkit_types:
+    name: "No public HealthKit types"
+    included: ".*/Sources/.*\\.swift"
+    regex: "\\bpublic\\b[^\\n{]*\\bHK[A-Z]\\w*"
+    excluded_match_kinds:
+      - comment
+      - doccomment
+      - string
+    message: "Public API takes and returns library types; keep HealthKit types internal"
+    severity: error

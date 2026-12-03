@@ -13,17 +13,17 @@ import HealthKit
 public enum ElectrocardiogramType: Int, CaseIterable, SampleType {
     case electrocardiogramType
 
+    /// The HealthKit identifier of the type; nil when the type is not available on the running OS
     public var identifier: String? {
         return original?.identifier
     }
 
-    public var original: HKObjectType? {
+    var original: HKObjectType? {
         switch self {
         case .electrocardiogramType:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.electrocardiogramType()
-            }
+            return HKObjectType.electrocardiogramType()
         }
-        return nil
     }
 }
+// MARK: - HealthKitObjectTypeConvertible
+extension ElectrocardiogramType: HealthKitObjectTypeConvertible {}

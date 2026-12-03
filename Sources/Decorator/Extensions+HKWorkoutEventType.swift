@@ -1,14 +1,15 @@
 //
-//  File.swift
-//  
+//  Extensions+HKWorkoutEventType.swift
+//  HealthKitReporter
 //
 //  Created by Kachalov, Victor on 04.09.21.
 //
 
 import HealthKit
 
-extension HKWorkoutEventType: @retroactive CustomStringConvertible {
-    public var description: String {
+extension HKWorkoutEventType {
+    /// Name of the value in payload strings
+    var label: String {
         switch self {
         case .pause:
             return "Pause"
@@ -25,9 +26,19 @@ extension HKWorkoutEventType: @retroactive CustomStringConvertible {
         case .segment:
             return "Segment"
         case .pauseOrResumeRequest:
-            return "Pause on resume request"
+            return "Pause or resume request"
         @unknown default:
-            fatalError()
+            return "Unknown"
         }
+    }
+}
+// MARK: - Validation
+extension HKWorkoutEventType {
+    /// The event type with this raw value; nil for values HealthKit doesn't know, which it raises for
+    init?(knownRawValue rawValue: Int) {
+        guard let type = HKWorkoutEventType(rawValue: rawValue), type.label != "Unknown" else {
+            return nil
+        }
+        self = type
     }
 }

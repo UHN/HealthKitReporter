@@ -7,12 +7,15 @@
 
 import HealthKit
 
+/// **Correlation** samples that belong together, e.g. blood pressure or food
 public struct Correlation: Identifiable, Sample {
+    /// The value part of **Correlation**, with its metadata
     public struct Harmonized: Codable {
         public let quantitySamples: [Quantity]
         public let categorySamples: [Category]
         public let metadata: Metadata?
 
+        /// Creates the **Harmonized** from its fields
         public init(
             quantitySamples: [Quantity],
             categorySamples: [Category],
@@ -23,6 +26,7 @@ public struct Correlation: Identifiable, Sample {
             self.metadata = metadata
         }
 
+        /// A copy with the given fields replaced; nil keeps the current value
         public func copyWith(
             quantitySamples: [Quantity]? = nil,
             categorySamples: [Category]? = nil,
@@ -56,7 +60,12 @@ public struct Correlation: Identifiable, Sample {
         self.harmonized = try correlation.harmonize()
     }
 
+    /**
+     Creates the payload. **uuid** names the stored sample; a new one by default,
+     since HealthKit gives every saved sample its own
+     */
     public init(
+        uuid: String = UUID().uuidString,
         identifier: String,
         startTimestamp: Double,
         endTimestamp: Double,
@@ -64,7 +73,7 @@ public struct Correlation: Identifiable, Sample {
         sourceRevision: SourceRevision,
         harmonized: Correlation.Harmonized
     ) {
-        self.uuid = UUID().uuidString
+        self.uuid = uuid
         self.identifier = identifier
         self.startTimestamp = startTimestamp
         self.endTimestamp = endTimestamp
@@ -73,7 +82,9 @@ public struct Correlation: Identifiable, Sample {
         self.harmonized = harmonized
     }
 
+    /// A copy with the given fields replaced; nil keeps the current value, including the **uuid**
     public func copyWith(
+        uuid: String? = nil,
         identifier: String? = nil,
         startTimestamp: Double? = nil,
         endTimestamp: Double? = nil,
@@ -82,6 +93,7 @@ public struct Correlation: Identifiable, Sample {
         harmonized: Harmonized? = nil
     ) -> Correlation {
         return Correlation(
+            uuid: uuid ?? self.uuid,
             identifier: identifier ?? self.identifier,
             startTimestamp: startTimestamp ?? self.startTimestamp,
             endTimestamp: endTimestamp ?? self.endTimestamp,
@@ -93,27 +105,19 @@ public struct Correlation: Identifiable, Sample {
 }
 // MARK: - Factory
 extension Correlation {
-    public static func collect(
-        results: [HKSample]
-    ) -> [Correlation] {
-        var samples = [Correlation]()
-        if let correlations = results as? [HKCorrelation] {
-            for correlation in correlations {
-                do {
-                    let sample = try Correlation(
-                        correlation: correlation
-                    )
-                    samples.append(sample)
-                } catch {
-                    continue
-                }
-            }
+    static func collect(results: [HKSample]) throws -> [Correlation] {
+        return try results.converted { (sample: HKCorrelation) in
+            try Correlation(correlation: sample)
         }
-        return samples
     }
 }
 // MARK: - Payload
 extension Correlation: Payload {
+    /**
+     Makes a **Correlation** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(from dictionary: [String: Any]) throws -> Correlation {
         guard
             let identifier = dictionary["identifier"] as? String,
@@ -126,6 +130,7 @@ extension Correlation: Payload {
         }
         let device = dictionary["device"] as? [String: Any]
         return Correlation(
+            uuid: dictionary.payloadUUID,
             identifier: identifier,
             startTimestamp: Double(truncating: startTimestamp),
             endTimestamp: Double(truncating: endTimestamp),
@@ -139,6 +144,11 @@ extension Correlation: Payload {
 }
 // MARK: - Payload
 extension Correlation.Harmonized: Payload {
+    /**
+     Makes a **Correlation.Harmonized** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(from dictionary: [String: Any]) throws -> Correlation.Harmonized {
         guard
             let quantitySamples = dictionary["quantitySamples"] as? [Any],
@@ -151,28 +161,28 @@ extension Correlation.Harmonized: Payload {
         return Correlation.Harmonized(
             quantitySamples: try Quantity.collect(from: quantitySamples),
             categorySamples: try Category.collect(from: categorySamples),
-            metadata: metadata?.asMetadata
+            metadata: try metadata.map(Metadata.make)
         )
     }
 }
 // MARK: - Original
 extension Correlation: Original {
     func asOriginal() throws -> HKCorrelation {
-        guard let type = identifier.objectType?.original as? HKCorrelationType else {
+        try startTimestamp.checkInterval(to: endTimestamp)
+        guard let type = identifier.objectType?.hkObjectType as? HKCorrelationType else {
             throw HealthKitError.invalidType(
                 "Correlation type identifier: \(identifier) could not be formatted"
             )
         }
         var set = Set<HKSample>()
         for element in harmonized.categorySamples {
-            if let category = try? element.asOriginal() {
-                set.insert(category)
-            }
+            set.insert(try element.asOriginal())
         }
         for element in harmonized.quantitySamples {
-            if let quantity = try? element.asOriginal() {
-                set.insert(quantity)
-            }
+            set.insert(try element.asOriginal())
+        }
+        guard !set.isEmpty else {
+            throw HealthKitError.invalidValue("Correlation \(identifier) has no samples")
         }
         return HKCorrelation(
             type: type,
@@ -180,7 +190,7 @@ extension Correlation: Original {
             end: endTimestamp.asDate,
             objects: set,
             device: device?.asOriginal(),
-            metadata: harmonized.metadata?.original
+            metadata: try harmonized.metadata?.asOriginal()
         )
     }
 }

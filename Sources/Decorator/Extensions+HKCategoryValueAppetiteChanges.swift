@@ -7,12 +7,12 @@
 
 import HealthKit
 
-@available(iOS 13.6, *)
-extension HKCategoryValueAppetiteChanges: @retroactive CustomStringConvertible {
-    public var description: String {
+extension HKCategoryValueAppetiteChanges {
+    /// Name of the value in payload strings
+    var label: String {
         "HKCategoryValueAppetiteChanges"
     }
-    public var detail: String {
+    var detail: String {
         switch self {
         case .unspecified:
             return "Unspecified"
@@ -27,3 +27,5 @@ extension HKCategoryValueAppetiteChanges: @retroactive CustomStringConvertible {
         }
     }
 }
+// MARK: - CategoryValueDescribable
+extension HKCategoryValueAppetiteChanges: CategoryValueDescribable {}

@@ -21,18 +21,12 @@ public extension Date {
         timezone: TimeZone? = TimeZone.current
     ) -> String {
         let dateFormatter = DateFormatter()
+        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         dateFormatter.dateFormat = format
         dateFormatter.timeZone = timezone
         let date = dateFormatter.string(from: self)
         return date
     }
-    func distance(to other: Date) -> TimeInterval {
-        return other.timeIntervalSinceReferenceDate - self.timeIntervalSinceReferenceDate
-    }
-    func advanced(by n: TimeInterval) -> Date {
-        return self + n
-    }
-
     static func make(from millisecondsSince1970: Double) -> Date {
         return Date(timeIntervalSince1970: millisecondsSince1970.secondsSince1970)
     }

@@ -8,12 +8,14 @@
 import HealthKit
 import CoreLocation
 
-@available(iOS 11.0, *)
+/// **WorkoutRoute** the GPS route of a workout
 public struct WorkoutRoute: Identifiable, Sample {
+    /// **Route** a batch of route locations
     public struct Route: Codable {
         public let locations: [Location]
         public let done: Bool
 
+        /// Creates the **Route** from its fields
         public init(
             locations: [Location],
             done: Bool
@@ -23,12 +25,14 @@ public struct WorkoutRoute: Identifiable, Sample {
         }
     }
 
+    /// **Location** one location of a route
     public struct Location: Codable {
         public let latitude: Double
         public let longitude: Double
         public let altitude: Double
         public let course: Double
         public let courseAccuracy: Double?
+        /// floor level; read only, since CoreLocation can't create a location with a floor
         public let floor: Int?
         public let horizontalAccuracy: Double
         public let speed: Double
@@ -41,13 +45,9 @@ public struct WorkoutRoute: Identifiable, Sample {
             self.longitude = location.coordinate.longitude
             self.altitude = location.altitude
             self.course = location.course
-            if #available(iOS 13.4, *) {
-                self.courseAccuracy = !location.courseAccuracy.isNaN
-                    ? location.courseAccuracy
-                    : nil
-            } else {
-                self.courseAccuracy = nil
-            }
+            self.courseAccuracy = !location.courseAccuracy.isNaN
+                ? location.courseAccuracy
+                : nil
             self.floor = location.floor?.level
             self.horizontalAccuracy = location.horizontalAccuracy
             self.speed = location.speed
@@ -58,6 +58,7 @@ public struct WorkoutRoute: Identifiable, Sample {
             self.verticalAccuracy = location.verticalAccuracy
         }
 
+        /// Creates the **Location** from its fields
         public init(
             latitude: Double,
             longitude: Double,
@@ -85,11 +86,13 @@ public struct WorkoutRoute: Identifiable, Sample {
         }
     }
 
+    /// The value part of **WorkoutRoute**, with its metadata
     public struct Harmonized: Codable {
         public let count: Int
         public let routes: [Route]
         public let metadata: Metadata?
 
+        /// Creates the **Harmonized** from its fields
         public init(
             count: Int,
             routes: [Route],
@@ -100,6 +103,7 @@ public struct WorkoutRoute: Identifiable, Sample {
             self.metadata = metadata
         }
 
+        /// A copy with the given fields replaced; nil keeps the current value
         public func copyWith(
             count: Int? = nil,
             routes: [Route]? = nil,
@@ -121,7 +125,12 @@ public struct WorkoutRoute: Identifiable, Sample {
     public let sourceRevision: SourceRevision
     public let harmonized: Harmonized
 
+    /**
+     Creates the payload. **uuid** names the stored sample; a new one by default,
+     since HealthKit gives every saved sample its own
+     */
     public init(
+        uuid: String = UUID().uuidString,
         identifier: String,
         startTimestamp: Double,
         endTimestamp: Double,
@@ -129,13 +138,34 @@ public struct WorkoutRoute: Identifiable, Sample {
         sourceRevision: SourceRevision,
         harmonized: Harmonized
     ) {
-        self.uuid = UUID().uuidString
+        self.uuid = uuid
         self.identifier = identifier
         self.startTimestamp = startTimestamp
         self.endTimestamp = endTimestamp
         self.device = device
         self.sourceRevision = sourceRevision
         self.harmonized = harmonized
+    }
+
+    /// A copy with the given fields replaced; nil keeps the current value, including the **uuid**
+    public func copyWith(
+        uuid: String? = nil,
+        identifier: String? = nil,
+        startTimestamp: Double? = nil,
+        endTimestamp: Double? = nil,
+        device: Device? = nil,
+        sourceRevision: SourceRevision? = nil,
+        harmonized: Harmonized? = nil
+    ) -> WorkoutRoute {
+        return WorkoutRoute(
+            uuid: uuid ?? self.uuid,
+            identifier: identifier ?? self.identifier,
+            startTimestamp: startTimestamp ?? self.startTimestamp,
+            endTimestamp: endTimestamp ?? self.endTimestamp,
+            device: device ?? self.device,
+            sourceRevision: sourceRevision ?? self.sourceRevision,
+            harmonized: harmonized ?? self.harmonized
+        )
     }
 
     init(sample: HKWorkoutRoute, routes: [Route]) {
@@ -148,9 +178,29 @@ public struct WorkoutRoute: Identifiable, Sample {
         self.harmonized = sample.harmonize(routes: routes)
     }
 }
+// MARK: - Original
+extension WorkoutRoute.Location {
+    var asOriginal: CLLocation {
+        return CLLocation(
+            coordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
+            altitude: altitude,
+            horizontalAccuracy: horizontalAccuracy,
+            verticalAccuracy: verticalAccuracy,
+            course: course,
+            courseAccuracy: courseAccuracy ?? -1,
+            speed: speed,
+            speedAccuracy: speedAccuracy ?? -1,
+            timestamp: timestamp.asDate
+        )
+    }
+}
 // MARK: - Payload
-@available(iOS 11.0, *)
 extension WorkoutRoute.Location: Payload {
+    /**
+     Makes a **WorkoutRoute.Location** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(from dictionary: [String: Any]) throws -> WorkoutRoute.Location {
         guard
             let latitude = dictionary["latitude"] as? NSNumber,
@@ -187,20 +237,14 @@ extension WorkoutRoute.Location: Payload {
             verticalAccuracy: Double(truncating: verticalAccuracy)
         )
     }
-    public static func collect(from array: [Any]) throws -> [WorkoutRoute.Location] {
-        var locations = [WorkoutRoute.Location]()
-        for element in array {
-            if let dictionary = element as? [String: Any] {
-                let location = try WorkoutRoute.Location.make(from: dictionary)
-                locations.append(location)
-            }
-        }
-        return locations
-    }
 }
 // MARK: - Payload
-@available(iOS 11.0, *)
 extension WorkoutRoute: Payload {
+    /**
+     Makes a **WorkoutRoute** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(from dictionary: [String: Any]) throws -> WorkoutRoute {
         guard
             let identifier = dictionary["identifier"] as? String,
@@ -213,6 +257,7 @@ extension WorkoutRoute: Payload {
         }
         let device = dictionary["device"] as? [String: Any]
         return WorkoutRoute(
+            uuid: dictionary.payloadUUID,
             identifier: identifier,
             startTimestamp: Double(truncating: startTimestamp),
             endTimestamp: Double(truncating: endTimestamp),
@@ -225,11 +270,15 @@ extension WorkoutRoute: Payload {
     }
 }
 // MARK: - Payload
-@available(iOS 11.0, *)
 extension WorkoutRoute.Harmonized: Payload {
+    /**
+     Makes a **WorkoutRoute.Harmonized** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(from dictionary: [String: Any]) throws -> WorkoutRoute.Harmonized {
         guard
-            let count = dictionary["count"] as? Int,
+            let count = dictionary.int("count"),
             let routes = dictionary["routes"] as? [Any]
         else {
             throw HealthKitError.invalidValue("Invalid dictionary: \(dictionary)")
@@ -238,17 +287,21 @@ extension WorkoutRoute.Harmonized: Payload {
         return WorkoutRoute.Harmonized(
             count: count,
             routes: try WorkoutRoute.Route.collect(from: routes),
-            metadata: metadata?.asMetadata
+            metadata: try metadata.map(Metadata.make)
         )
     }
 }
 // MARK: - Payload
-@available(iOS 11.0, *)
 extension WorkoutRoute.Route: Payload {
+    /**
+     Makes a **WorkoutRoute.Route** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(from dictionary: [String: Any]) throws -> WorkoutRoute.Route {
         guard
             let locations = dictionary["locations"] as? [Any],
-            let done = dictionary["done"] as? Bool
+            let done = dictionary.bool("done")
         else {
             throw HealthKitError.invalidValue("Invalid dictionary: \(dictionary)")
         }
@@ -256,15 +309,5 @@ extension WorkoutRoute.Route: Payload {
             locations: try WorkoutRoute.Location.collect(from: locations),
             done: done
         )
-    }
-    public static func collect(from array: [Any]) throws -> [WorkoutRoute.Route] {
-        var routes = [WorkoutRoute.Route]()
-        for element in array {
-            if let dictionary = element as? [String: Any] {
-                let route = try WorkoutRoute.Route.make(from: dictionary)
-                routes.append(route)
-            }
-        }
-        return routes
     }
 }

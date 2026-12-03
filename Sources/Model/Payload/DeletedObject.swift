@@ -7,22 +7,23 @@
 
 import HealthKit
 
+/**
+ **DeletedObject** a sample deleted from HealthKit.
+ HealthKit reports only its uuid and metadata, not its type,
+ so match the uuid against the samples you keep to route it
+ */
 public struct DeletedObject: Codable {
     public let uuid: String
     public let metadata: Metadata?
-    
+
     init(deletedObject: HKDeletedObject) {
         self.uuid = deletedObject.uuid.uuidString
-        if #available(iOS 11.0, *) {
-            self.metadata = deletedObject.metadata?.asMetadata
-        } else {
-            self.metadata = nil
-        }
+        self.metadata = deletedObject.metadata?.asMetadata
     }
 }
 // MARK: - Factory
 extension DeletedObject {
-    public static func collect(
+    static func collect(
         deletedObjects: [HKDeletedObject]?
     ) -> [DeletedObject] {
         return deletedObjects?.compactMap {

@@ -7,52 +7,49 @@
 
 import Foundation
 
+/// Every wrapped **ObjectType** available on the current OS, keyed by its HealthKit identifier
+private let objectTypesByIdentifier: [String: ObjectType] = {
+    let types: [[ObjectType]] = [
+        QuantityType.allCases,
+        CategoryType.allCases,
+        CharacteristicType.allCases,
+        SeriesType.allCases,
+        CorrelationType.allCases,
+        DocumentType.allCases,
+        ActivitySummaryType.allCases,
+        WorkoutType.allCases,
+        ElectrocardiogramType.allCases,
+        ClinicalType.allCases,
+        VisionPrescriptionType.allCases,
+        AudiogramType.allCases,
+        StateOfMindType.allCases,
+        ScoredAssessmentType.allCases,
+        MedicationType.allCases
+    ]
+    return Dictionary(
+        types.joined().compactMap { type in
+            type.hkObjectType.map { ($0.identifier, type) }
+        },
+        uniquingKeysWith: { first, _ in first }
+    )
+}()
+
 public extension String {
+    @available(*, deprecated, message: "Not HealthKit specific; will be removed from the public API")
     var integer: Int? {
         return Int(self)
     }
+    @available(*, deprecated, message: "Not HealthKit specific; will be removed from the public API")
     var double: Double? {
         return Double(self)
     }
+    @available(*, deprecated, message: "Not HealthKit specific; will be removed from the public API")
     var boolean: Bool {
         return (self as NSString).boolValue
     }
+    /// The wrapped **ObjectType** with this HealthKit identifier, or nil
     var objectType: ObjectType? {
-        if let type = try? QuantityType.make(from: self) {
-            return type
-        }
-        if let type = try? CategoryType.make(from: self) {
-            return type
-        }
-        if let type = try? CharacteristicType.make(from: self) {
-            return type
-        }
-        if let type = try? SeriesType.make(from: self) {
-            return type
-        }
-        if let type = try? CorrelationType.make(from: self) {
-            return type
-        }
-        if let type = try? DocumentType.make(from: self) {
-            return type
-        }
-        if let type = try? ActivitySummaryType.make(from: self) {
-            return type
-        }
-        if let type = try? WorkoutType.make(from: self) {
-            return type
-        }
-        if #available(iOS 14.0, *) {
-            if let type = try? ElectrocardiogramType.make(from: self) {
-                return type
-            }
-        }
-        if #available(iOS 12.0, *) {
-            if let type = try? ClinicalType.make(from: self) {
-                return type
-            }
-        }
-        return nil
+        return objectTypesByIdentifier[self]
     }
 
     func asDate(
@@ -60,6 +57,7 @@ public extension String {
         timezone: TimeZone = TimeZone.current
     ) -> Date? {
         let dateFormatter = DateFormatter()
+        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         dateFormatter.dateFormat = format
         dateFormatter.timeZone = timezone
         let date = dateFormatter.date(from: self)

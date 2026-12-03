@@ -7,27 +7,28 @@
 
 import HealthKit
 
-/// ***HKQueryAnchor** typealias
-public typealias Anchor = HKQueryAnchor
-/// **HKQuery** typealias
-public typealias Query = HKQuery
-/// **HKObserverQuery** typealias
-public typealias ObserverQuery = HKObserverQuery
-/// **HKSampleQuery** typealias
-public typealias SampleQuery = HKSampleQuery
-/// **HKStatisticsQuery** typealias
-public typealias StatisticsQuery = HKStatisticsQuery
-/// **HKStatisticsCollectionQuery** typealias
-public typealias StatisticsCollectionQuery = HKStatisticsCollectionQuery
-/// **HKActivitySummaryQuery** typealias
-@available(iOS 9.3, *)
-public typealias ActivitySummaryQuery = HKActivitySummaryQuery
-/// **HKAnchoredObjectQuery** typealias
-public typealias AnchoredObjectQuery = HKAnchoredObjectQuery
-/// **HKSourceQuery** typealias
-public typealias SourceQuery = HKSourceQuery
-/// **HKCorrelationQuery** typealias
-public typealias CorrelationQuery = HKCorrelationQuery
+#if os(iOS)
+/**
+ - Parameters:
+    - records: verifiable clinical records
+    - error: error (optional)
+ */
+public typealias VerifiableClinicalRecordResultsHandler = (
+    _ records: [VerifiableClinicalRecord],
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - documents: CDA documents of this batch
+    - done: true with the last batch
+    - error: error (optional)
+ */
+public typealias CDADocumentResultsHandler = (
+    _ documents: [CDADocument],
+    _ done: Bool,
+    _ error: Error?
+) -> Void
+#endif
 /**
  - Parameters:
     - success: the status
@@ -36,13 +37,112 @@ public typealias CorrelationQuery = HKCorrelationQuery
 public typealias StatusCompletionBlock = (_ success: Bool, _ error: Error?) -> Void
 /**
  - Parameters:
+    - success: the status
+    - uuid: uuid of the stored sample (optional). nil when saving failed
+    - error: error (optional)
+ */
+public typealias SaveCompletionBlock = (_ success: Bool, _ uuid: String?, _ error: Error?) -> Void
+/**
+ - Parameters:
+    - success: the status
+    - uuids: uuids of the stored samples, in the order they were passed. Empty when saving failed
+    - error: error (optional)
+ */
+public typealias SamplesSaveCompletionBlock = (_ success: Bool, _ uuids: [String], _ error: Error?) -> Void
+/**
+ - Parameters:
+    - workout: the saved workout
+    - error: error (optional)
+ */
+public typealias WorkoutSaveCompletion = (
+    _ workout: Workout?,
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - relationships: workouts with their effort samples
+    - anchor: anchor to continue from (optional). On an error, the anchor the query started from
+    - error: error (optional)
+ */
+public typealias WorkoutEffortRelationshipResultsHandler = (
+    _ relationships: [WorkoutEffortRelationship],
+    _ anchor: Anchor?,
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - attachments: files attached to the sample
+    - error: error (optional)
+ */
+public typealias AttachmentsCompletion = (
+    _ attachments: [Attachment],
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - attachment: the new attachment
+    - error: error (optional)
+ */
+public typealias AttachmentCompletion = (
+    _ attachment: Attachment?,
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - data: the attachment's file content
+    - error: error (optional)
+ */
+public typealias AttachmentDataCompletion = (
+    _ data: Data?,
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - status: whether the permission sheet would be shown
+    - error: error (optional)
+ */
+public typealias AuthorizationRequestStatusCompletion = (
+    _ status: AuthorizationRequestStatus,
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - query: the observer query
     - identifier: the object type identifier
     - error: error (optional)
  */
 public typealias ObserverUpdateHandler = (
-    _ query: Query?,
+    _ query: QueryHandle?,
     _ identifier: String?,
     _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - query: the observer query
+    - identifiers: identifiers of the types with new samples
+    - error: error (optional)
+    - completion: must be called once the update is processed, on every path.
+    HealthKit throttles background delivery if it isn't
+ */
+public typealias ObserverDescriptorsUpdateHandler = (
+    _ query: QueryHandle?,
+    _ identifiers: [String],
+    _ error: Error?,
+    _ completion: @escaping () -> Void
+) -> Void
+/**
+ - Parameters:
+    - query: the observer query
+    - identifier: the object type identifier
+    - error: error (optional)
+    - completion: must be called once the update is processed, on every path.
+    HealthKit throttles background delivery if it isn't
+ */
+public typealias ObserverCompletionUpdateHandler = (
+    _ query: QueryHandle?,
+    _ identifier: String?,
+    _ error: Error?,
+    _ completion: @escaping () -> Void
 ) -> Void
 /**
  - Parameters:
@@ -57,23 +157,26 @@ public typealias DeletionCompletionBlock = (
 ) -> Void
 /**
  - Parameters:
+    - query: the sample query
     - samples: sample array. Empty by default
     - error: error (optional)
  */
 public typealias SampleResultsHandler = (
-    _ query: Query?,
+    _ query: QueryHandle?,
     _ samples: [Sample],
     _ error: Error?
 ) -> Void
 /**
  - Parameters:
+    - query: the anchored object query
     - samples: sample array. Empty by default
     - deletedObjects: samples array that has been deleted
-    - anchor: The anchor which was returned by a previous HKAnchoredObjectQuery result or update
+    - anchor: anchor to pass to the next anchored object query, so it only delivers changes.
+    On an error, the anchor the query started from, so the next run delivers the same changes again
     - error: error (optional)
  */
 public typealias AnchoredResultsHandler = (
-    _ query: Query?,
+    _ query: QueryHandle?,
     _ samples: [Sample],
     _ deletedObjects: [DeletedObject],
     _ anchor: Anchor?,
@@ -84,7 +187,6 @@ public typealias AnchoredResultsHandler = (
     - series: heartbeat series.
     - error: error (optional)
  */
-@available(iOS 13.0, *)
 public typealias HeartbeatSeriesResultsDataHandler = (
     _ series: [HeartbeatSeries],
     _ error: Error?
@@ -94,7 +196,6 @@ public typealias HeartbeatSeriesResultsDataHandler = (
     - routes: workout routes.
     - error: error (optional)
  */
-@available(iOS 11.0, *)
 public typealias WorkoutRouteResultsDataHandler = (
     _ routes: [WorkoutRoute],
     _ error: Error?
@@ -104,7 +205,6 @@ public typealias WorkoutRouteResultsDataHandler = (
     - summaries: summary array. Empty by default
     - error: error (optional)
  */
-@available(iOS 9.3, *)
 public typealias ActivitySummaryCompletionHandler = (
     _ summaries: [ActivitySummary],
     _ error: Error?
@@ -156,6 +256,16 @@ public typealias StatisticsCompletionHandler = (
 ) -> Void
 /**
  - Parameters:
+    - statistics: one complete batch: every interval of the initial results,
+    then only the intervals an update changed
+    - error: error (optional)
+ */
+public typealias StatisticsCollectionResultsHandler = (
+    _ statistics: [Statistics],
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
     - samples: category sample array. Empty by default
     - error: error (optional)
  */
@@ -177,26 +287,101 @@ public typealias WorkoutResultsHandler = (
     - preferredUnits: an array of **PreferredUnit**
     - error: error (optional)
 */
-public typealias PreferredUnitsCompeltion = (
+public typealias PreferredUnitsCompletion = (
     _ preferredUnits: [PreferredUnit],
     _ error: Error?
 ) -> Void
+/// Misspelled **PreferredUnitsCompletion**
+@available(*, deprecated, renamed: "PreferredUnitsCompletion")
+public typealias PreferredUnitsCompeltion = PreferredUnitsCompletion
 /**
  - Parameters:
     - ecgs: electrocardiogram sample array
     - error: error (optional)
  */
-@available(iOS 14.0, *)
 public typealias ElectrocardiogramResultsHandler = (
     _ ecgs: [Electrocardiogram],
     _ error: Error?
 ) -> Void
+#if os(iOS)
 /**
  - Parameters:
-    - samples: electrocardiogram voltage measurements sample array. Empty by default
+    - records: clinical record sample array
     - error: error (optional)
  */
-
+public typealias ClinicalRecordResultsHandler = (
+    _ records: [ClinicalRecord],
+    _ error: Error?
+) -> Void
+#endif
+/**
+ - Parameters:
+    - values: every quantity of the matching series samples, delivered once
+    - error: error (optional)
+ */
+public typealias QuantitySeriesResultsHandler = (
+    _ values: [QuantitySeriesValue],
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - audiograms: audiogram sample array
+    - error: error (optional)
+ */
+public typealias AudiogramResultsHandler = (
+    _ audiograms: [Audiogram],
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - statesOfMind: state of mind sample array
+    - error: error (optional)
+ */
+@available(iOS 18.0, watchOS 11.0, *)
+public typealias StateOfMindResultsHandler = (
+    _ statesOfMind: [StateOfMind],
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - assessments: GAD-7 or PHQ-9 sample array
+    - error: error (optional)
+ */
+@available(iOS 18.0, watchOS 11.0, *)
+public typealias ScoredAssessmentResultsHandler = (
+    _ assessments: [ScoredAssessment],
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - doseEvents: medication dose event sample array
+    - error: error (optional)
+ */
+@available(iOS 26.0, watchOS 26.0, *)
+public typealias MedicationDoseEventResultsHandler = (
+    _ doseEvents: [MedicationDoseEvent],
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - medications: every matching medication, delivered once
+    - error: error (optional)
+ */
+@available(iOS 26.0, watchOS 26.0, *)
+public typealias UserAnnotatedMedicationResultsHandler = (
+    _ medications: [UserAnnotatedMedication],
+    _ error: Error?
+) -> Void
+/**
+ - Parameters:
+    - prescriptions: vision prescription sample array
+    - error: error (optional)
+ */
+@available(iOS 16.0, watchOS 9.0, *)
+public typealias VisionPrescriptionResultsHandler = (
+    _ prescriptions: [VisionPrescription],
+    _ error: Error?
+) -> Void
 /// **HealthKitReporter** class for HK easy integration
 public class HealthKitReporter {
     /// **HealthKitReader** is reponsible for reading operations in HK
@@ -218,7 +403,7 @@ public class HealthKitReporter {
     /**
      Inits the instance of **HealthKitReporter** class.
      Every time when called, the new instance of **HKHealthStore** is created.
-     - Requires: Apple Healt App is installed on the device.
+     Check **isHealthDataAvailable** first: on devices without Apple Health every request fails.
      - Returns: **HealthKitReporter** instance
      */
     public init() {

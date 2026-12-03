@@ -7,18 +7,22 @@
 
 import HealthKit
 
-public struct WorkoutEvent: Sample {
+/// **WorkoutEvent** an event of a workout, e.g. a pause or a lap
+public struct WorkoutEvent: Codable {
+    /// The value part of **WorkoutEvent**, with its metadata
     public struct Harmonized: Codable {
         public let value: Int
         public let description: String
         public let metadata: Metadata?
 
+        /// Creates the **Harmonized** from its fields
         public init(value: Int, description: String, metadata: Metadata?) {
             self.value = value
             self.description = description
             self.metadata = metadata
         }
 
+        /// A copy with the given fields replaced; nil keeps the current value
         public func copyWith(
             value: Int? = nil,
             description: String? = nil,
@@ -37,7 +41,6 @@ public struct WorkoutEvent: Sample {
     public let duration: Double
     public let harmonized: Harmonized
 
-    @available(iOS 11.0, *)
     init(workoutEvent: HKWorkoutEvent) throws {
         self.startTimestamp = workoutEvent
             .dateInterval
@@ -51,6 +54,7 @@ public struct WorkoutEvent: Sample {
         self.harmonized = try workoutEvent.harmonize()
     }
 
+    /// Creates the **WorkoutEvent** from its fields
     public init(
         startTimestamp: Double,
         endTimestamp: Double,
@@ -63,6 +67,7 @@ public struct WorkoutEvent: Sample {
         self.harmonized = harmonized
     }
 
+    /// A copy with the given fields replaced; nil keeps the current value
     public func copyWith(
         startTimestamp: Double? = nil,
         endTimestamp: Double? = nil,
@@ -80,12 +85,8 @@ public struct WorkoutEvent: Sample {
 // MARK: - Original
 extension WorkoutEvent: Original {
     func asOriginal() throws -> HKWorkoutEvent {
-        guard #available(iOS 11.0, *) else {
-            throw HealthKitError.notAvailable(
-                "HKWorkoutEvent DateInterval is not available for the current iOS"
-            )
-        }
-        guard let type = HKWorkoutEventType(rawValue: harmonized.value) else {
+        try startTimestamp.checkInterval(to: endTimestamp)
+        guard let type = HKWorkoutEventType(knownRawValue: harmonized.value) else {
             throw HealthKitError.invalidType(
                 "WorkoutEvent type: \(harmonized.value) could not be formatted"
             )
@@ -96,17 +97,22 @@ extension WorkoutEvent: Original {
                 start: startTimestamp.asDate,
                 end: endTimestamp.asDate
             ),
-            metadata: harmonized.metadata?.original
+            metadata: try harmonized.metadata?.asOriginal()
         )
     }
 }
 // MARK: - Payload
 extension WorkoutEvent.Harmonized: Payload {
+    /**
+     Makes a **WorkoutEvent.Harmonized** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(
         from dictionary: [String: Any]
-    ) throws ->  WorkoutEvent.Harmonized {
+    ) throws -> WorkoutEvent.Harmonized {
         guard
-            let value = dictionary["value"] as? Int,
+            let value = dictionary.int("value"),
             let description = dictionary["description"] as? String
         else {
             throw HealthKitError.invalidValue("Invalid dictionary: \(dictionary)")
@@ -115,12 +121,17 @@ extension WorkoutEvent.Harmonized: Payload {
         return WorkoutEvent.Harmonized(
             value: value,
             description: description,
-            metadata: metadata?.asMetadata
+            metadata: try metadata.map(Metadata.make)
         )
     }
 }
 // MARK: - Payload
 extension WorkoutEvent: Payload {
+    /**
+     Makes a **WorkoutEvent** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(
         from dictionary: [String: Any]
     ) throws -> WorkoutEvent {

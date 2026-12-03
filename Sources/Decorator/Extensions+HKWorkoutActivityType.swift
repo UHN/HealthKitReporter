@@ -1,5 +1,5 @@
 //
-//  Extensions+HKQuantityType.swift
+//  Extensions+HKWorkoutActivityType.swift
 //  HealthKitReporter
 //
 //  Created by Oliver Searle-Barnes on 01.04.21.
@@ -7,8 +7,9 @@
 
 import HealthKit
 
-extension HKWorkoutActivityType: @retroactive CustomStringConvertible {
-    public var description: String {
+extension HKWorkoutActivityType {
+    /// Name of the value in payload strings
+    var label: String {
         switch self {
         case .americanFootball:
             return "American Football"
@@ -75,7 +76,7 @@ extension HKWorkoutActivityType: @retroactive CustomStringConvertible {
         case .play:
             return "Play"
         case .preparationAndRecovery:
-            return "Prepare and Recovery"
+            return "Preparation and Recovery"
         case .racquetball:
             return "Racquetball"
         case .rowing:
@@ -157,7 +158,7 @@ extension HKWorkoutActivityType: @retroactive CustomStringConvertible {
         case .mixedCardio:
             return "Mixed Cardio"
         case .handCycling:
-            return "Handy Cycling"
+            return "Hand Cycling"
         case .discSports:
             return "Disc Sports"
         case .fitnessGaming:
@@ -167,7 +168,7 @@ extension HKWorkoutActivityType: @retroactive CustomStringConvertible {
         case .socialDance:
             return "Social Dance"
         case .pickleball:
-            return "Pickerball"
+            return "Pickleball"
         case .cooldown:
             return "Cooldown"
         case .swimBikeRun:
@@ -180,5 +181,20 @@ extension HKWorkoutActivityType: @retroactive CustomStringConvertible {
             return "Underwater Diving"
         @unknown default: return "Unknown Workout"
         }
+    }
+}
+// MARK: - Known raw values
+extension HKWorkoutActivityType {
+    /// The activity type for a raw value this library describes.
+    /// Swift accepts any raw value, but HealthKit raises an NSException on unknown ones
+    init?(knownRawValue rawValue: Int) {
+        guard
+            rawValue >= 0,
+            let type = HKWorkoutActivityType(rawValue: UInt(rawValue)),
+            type.label != "Unknown Workout"
+        else {
+            return nil
+        }
+        self = type
     }
 }

@@ -3,38 +3,83 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		056272BAFDB0E01E55F72269 /* DemoSamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E94B4AA9F04E3B682573F96 /* DemoSamples.swift */; };
+		0775C0479A7444DC8FB800AF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D9FEAFB977B5FD819D58FB6C /* Foundation.framework */; };
+		0C20C180806A2920BF058A5C /* WorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B47909B1CB7776672347C /* WorkoutView.swift */; };
+		0F857CA510AADA16A3308649 /* Extensions+HealthKitReporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2091E65F20470315B7CE52AC /* Extensions+HealthKitReporter.swift */; };
+		126800DF32541B7218DA1012 /* HealthKitReporterWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 5CD9502953B49AA83BC74E74 /* HealthKitReporterWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		177A689D26198F15435C0353 /* DemoCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78574B0DE430F32780E70D46 /* DemoCell.swift */; };
 		179DA3B125250601003A2C22 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 179DA3B025250601003A2C22 /* HealthKit.framework */; };
 		17FB97D12581399C0092B9E9 /* LocalNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17FB97D02581399C0092B9E9 /* LocalNotificationManager.swift */; };
 		17FB97DA25813A250092B9E9 /* LocalNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17FB97D925813A250092B9E9 /* LocalNotification.swift */; };
+		2BDE720567D8647A1A84168B /* RecordsDemos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 169B453CE6C1B2A0CCC35EB6 /* RecordsDemos.swift */; };
+		2E1F4EBBF4CFAB5C8C54A774 /* AuthorizationDemos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 831CAB0A312C48E5713E6AAF /* AuthorizationDemos.swift */; };
+		3C1F425779E73FF7028F9890 /* DemoSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFB16590C7872C5419BBD62D /* DemoSection.swift */; };
+		3CE3BFA8F0756058C3670C13 /* DemoRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1619DC4A33FE5CBB92213A85 /* DemoRow.swift */; };
+		48455D0340F3A069DACC669E /* DemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3AF36C0587A0BB81C3A5F50 /* DemoViewController.swift */; };
+		53F21E22BCAF950177B7CCE9 /* DemoHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CB809F903CB6AF6CF5E3BC /* DemoHeaderView.swift */; };
+		576F76E3D92152EF61ACE43A /* ManagerDemos.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1195AF66845E5204246F9A7 /* ManagerDemos.swift */; };
 		607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
-		607FACD81AFB9204008FA782 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD71AFB9204008FA782 /* ViewController.swift */; };
-		607FACDB1AFB9204008FA782 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 607FACD91AFB9204008FA782 /* Main.storyboard */; };
 		607FACDD1AFB9204008FA782 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
 		607FACE01AFB9204008FA782 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDE1AFB9204008FA782 /* LaunchScreen.xib */; };
-		607FACEC1AFB9204008FA782 /* Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACEB1AFB9204008FA782 /* Tests.swift */; };
-		783B1F752840FDF100B2B690 /* HealthKitReporterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783B1F742840FDF100B2B690 /* HealthKitReporterService.swift */; };
-		C0343CAAEF443B61427014A1 /* Pods_HealthKitReporter_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E025C132111D8252E831EEC /* Pods_HealthKitReporter_Example.framework */; };
-		E98E55B8B5FB6C7A64A3DB25 /* Pods_HealthKitReporter_Tests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 15F8173830CFE392F3EA6A3D /* Pods_HealthKitReporter_Tests.framework */; };
+		674CBD1893A9EFF7386D7989 /* HealthKitReporter in Frameworks */ = {isa = PBXBuildFile; productRef = F4C4ACD184EFE2E22AFFB9F2 /* HealthKitReporter */; };
+		76B5473E561501E6A15874C5 /* DemoSectionHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B103E0B288EFF86C60FFAE6 /* DemoSectionHeaderView.swift */; };
+		77C7B8B5021356F6A9536FD2 /* Extensions+String.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06470CCEF42ED44D57F72157 /* Extensions+String.swift */; };
+		79D38A611469DF8B137672C5 /* DemoPerformer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D968EEFB9FA2F9572D2D21 /* DemoPerformer.swift */; };
+		7CC9EFF65B542E9EDA1E64FA /* WatchAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50B30F25074366B11C222EC /* WatchAppDelegate.swift */; };
+		851FB4AE717EF8869E4CA6E4 /* Extensions+NSPredicate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B1A41E35678FC29B46044C2 /* Extensions+NSPredicate.swift */; };
+		888EC253105DE02032668BE6 /* LiveQueries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50903794B3083DFFBD2E410E /* LiveQueries.swift */; };
+		90F47831AD5EEBC2902E5632 /* StatisticsDemos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 070BD0EBAE78B36F6353742C /* StatisticsDemos.swift */; };
+		99834C60B8BDC829B01F4525 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBDD86B3529124CD16E5584C /* WorkoutSession.swift */; };
+		A63CA83278161A7ABD306DDD /* Extensions+Sequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2A75198314747587C8AF62 /* Extensions+Sequence.swift */; };
+		A6AD053525AD15D77ABB0F46 /* DemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DB0CE9F810F0BE3697A5E06 /* DemoView.swift */; };
+		A6D7C9CDECA7F7E09D94D4CD /* DemoResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA62FEEBED8ADC6E8B2A49A3 /* DemoResult.swift */; };
+		AE5A04A51E92F5CEFD47772A /* SeedingDemos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2711930C03A6CF07308CA1F2 /* SeedingDemos.swift */; };
+		BB3D2988B7C86A7A836EEF8E /* ObserverDemos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9127C5684F3F1B80DFA628A0 /* ObserverDemos.swift */; };
+		BE602FE58B41A2CABA79C73F /* HealthKitReporterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26F305D5C0C878EEA203AE98 /* HealthKitReporterService.swift */; };
+		C1F799065E5417D08A957DB2 /* Extensions+Encodable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24E2CE50725920879C6CC967 /* Extensions+Encodable.swift */; };
+		D9E5DA09CCFD8FCB44918A89 /* WriterDemos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A176DB429BA8C55C3132CA3 /* WriterDemos.swift */; };
+		DA6428C07EBFC785EE444D8E /* ReaderDemos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3210B57F8ADF82F0E89BF5F8 /* ReaderDemos.swift */; };
+		E6F5815BBA0B5A7DB9893315 /* HealthKitReporter in Frameworks */ = {isa = PBXBuildFile; productRef = CB29EA5850873314422F3F49 /* HealthKitReporter */; };
+		ECEA117B619BAC74A17F10ED /* DemoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9778DFE1D9633B197827F125 /* DemoViewModel.swift */; };
+		FA346A3AC34BAE92AE078786 /* HealthKitReporterWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A74A54802A8F0D920E648D3 /* HealthKitReporterWatchApp.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		607FACE61AFB9204008FA782 /* PBXContainerItemProxy */ = {
+		AC746AC60A2670C5A8A6B375 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 607FACC81AFB9204008FA782 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 607FACCF1AFB9204008FA782;
-			remoteInfo = HealthKitReporter;
+			remoteGlobalIDString = E5D2EE5702AB2A511D84D548;
+			remoteInfo = HealthKitReporterWatch;
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		9879F941837E4C5DEACFC021 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				126800DF32541B7218DA1012 /* HealthKitReporterWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		04F570C725DC5EC80084336C /* .swiftlint.yml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.yaml; name = .swiftlint.yml; path = ../.swiftlint.yml; sourceTree = "<group>"; };
-		11FF9B66454122EEE8369E7C /* Pods-HealthKitReporter_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-HealthKitReporter_Tests.debug.xcconfig"; path = "Target Support Files/Pods-HealthKitReporter_Tests/Pods-HealthKitReporter_Tests.debug.xcconfig"; sourceTree = "<group>"; };
-		15F8173830CFE392F3EA6A3D /* Pods_HealthKitReporter_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_HealthKitReporter_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		06470CCEF42ED44D57F72157 /* Extensions+String.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "Extensions+String.swift"; sourceTree = "<group>"; };
+		070BD0EBAE78B36F6353742C /* StatisticsDemos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StatisticsDemos.swift; sourceTree = "<group>"; };
+		0E94B4AA9F04E3B682573F96 /* DemoSamples.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoSamples.swift; sourceTree = "<group>"; };
+		1619DC4A33FE5CBB92213A85 /* DemoRow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoRow.swift; sourceTree = "<group>"; };
+		169B453CE6C1B2A0CCC35EB6 /* RecordsDemos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecordsDemos.swift; sourceTree = "<group>"; };
 		179DA3AF25250601003A2C22 /* HealthKitReporter_Example.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HealthKitReporter_Example.entitlements; sourceTree = "<group>"; };
 		179DA3B025250601003A2C22 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
 		17B76BF7255C501100A62E96 /* CODE_OF_CONDUCT.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = CODE_OF_CONDUCT.md; path = ../CODE_OF_CONDUCT.md; sourceTree = "<group>"; };
@@ -42,24 +87,41 @@
 		17B76BF9255C501100A62E96 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = CHANGELOG.md; path = ../CHANGELOG.md; sourceTree = "<group>"; };
 		17FB97D02581399C0092B9E9 /* LocalNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNotificationManager.swift; sourceTree = "<group>"; };
 		17FB97D925813A250092B9E9 /* LocalNotification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNotification.swift; sourceTree = "<group>"; };
-		18B9502231E7C5A897312197 /* Pods-HealthKitReporter_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-HealthKitReporter_Example.debug.xcconfig"; path = "Target Support Files/Pods-HealthKitReporter_Example/Pods-HealthKitReporter_Example.debug.xcconfig"; sourceTree = "<group>"; };
-		537879F82DA60D94091A8E1E /* Pods-HealthKitReporter_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-HealthKitReporter_Example.release.xcconfig"; path = "Target Support Files/Pods-HealthKitReporter_Example/Pods-HealthKitReporter_Example.release.xcconfig"; sourceTree = "<group>"; };
+		1A176DB429BA8C55C3132CA3 /* WriterDemos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WriterDemos.swift; sourceTree = "<group>"; };
+		1F2A75198314747587C8AF62 /* Extensions+Sequence.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "Extensions+Sequence.swift"; sourceTree = "<group>"; };
+		2091E65F20470315B7CE52AC /* Extensions+HealthKitReporter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "Extensions+HealthKitReporter.swift"; sourceTree = "<group>"; };
+		24E2CE50725920879C6CC967 /* Extensions+Encodable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "Extensions+Encodable.swift"; sourceTree = "<group>"; };
+		26F305D5C0C878EEA203AE98 /* HealthKitReporterService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HealthKitReporterService.swift; sourceTree = "<group>"; };
+		2711930C03A6CF07308CA1F2 /* SeedingDemos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SeedingDemos.swift; sourceTree = "<group>"; };
+		3210B57F8ADF82F0E89BF5F8 /* ReaderDemos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReaderDemos.swift; sourceTree = "<group>"; };
+		399B47909B1CB7776672347C /* WorkoutView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WorkoutView.swift; sourceTree = "<group>"; };
+		4225B1F2FA7288FF2B5908B1 /* HealthKitReporterWatch.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = HealthKitReporterWatch.entitlements; sourceTree = "<group>"; };
+		4A74A54802A8F0D920E648D3 /* HealthKitReporterWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HealthKitReporterWatchApp.swift; sourceTree = "<group>"; };
+		4B103E0B288EFF86C60FFAE6 /* DemoSectionHeaderView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoSectionHeaderView.swift; sourceTree = "<group>"; };
+		50903794B3083DFFBD2E410E /* LiveQueries.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveQueries.swift; sourceTree = "<group>"; };
+		5CD9502953B49AA83BC74E74 /* HealthKitReporterWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HealthKitReporterWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD01AFB9204008FA782 /* HealthKitReporter_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HealthKitReporter_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACD51AFB9204008FA782 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		607FACD71AFB9204008FA782 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		607FACDA1AFB9204008FA782 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		607FACDC1AFB9204008FA782 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		607FACDF1AFB9204008FA782 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
-		607FACE51AFB9204008FA782 /* HealthKitReporter_Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HealthKitReporter_Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		607FACEA1AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		607FACEB1AFB9204008FA782 /* Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests.swift; sourceTree = "<group>"; };
-		7003F1C7C75718FEDF8637AF /* Pods-HealthKitReporter_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-HealthKitReporter_Tests.release.xcconfig"; path = "Target Support Files/Pods-HealthKitReporter_Tests/Pods-HealthKitReporter_Tests.release.xcconfig"; sourceTree = "<group>"; };
-		783B1F742840FDF100B2B690 /* HealthKitReporterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitReporterService.swift; sourceTree = "<group>"; };
 		784CB4452F8A563A8EC84C82 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
-		8274ECC55EA5E895980E76E1 /* HealthKitReporter.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = HealthKitReporter.podspec; path = ../HealthKitReporter.podspec; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
-		9E025C132111D8252E831EEC /* Pods_HealthKitReporter_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_HealthKitReporter_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		78574B0DE430F32780E70D46 /* DemoCell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoCell.swift; sourceTree = "<group>"; };
+		831CAB0A312C48E5713E6AAF /* AuthorizationDemos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AuthorizationDemos.swift; sourceTree = "<group>"; };
+		83CB809F903CB6AF6CF5E3BC /* DemoHeaderView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoHeaderView.swift; sourceTree = "<group>"; };
+		8DB0CE9F810F0BE3697A5E06 /* DemoView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoView.swift; sourceTree = "<group>"; };
+		9127C5684F3F1B80DFA628A0 /* ObserverDemos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ObserverDemos.swift; sourceTree = "<group>"; };
+		9778DFE1D9633B197827F125 /* DemoViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoViewModel.swift; sourceTree = "<group>"; };
+		9B1A41E35678FC29B46044C2 /* Extensions+NSPredicate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "Extensions+NSPredicate.swift"; sourceTree = "<group>"; };
+		BFB16590C7872C5419BBD62D /* DemoSection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoSection.swift; sourceTree = "<group>"; };
+		C1195AF66845E5204246F9A7 /* ManagerDemos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ManagerDemos.swift; sourceTree = "<group>"; };
+		CBDD86B3529124CD16E5584C /* WorkoutSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
+		D50B30F25074366B11C222EC /* WatchAppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchAppDelegate.swift; sourceTree = "<group>"; };
+		D9FEAFB977B5FD819D58FB6C /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS11.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		DA62FEEBED8ADC6E8B2A49A3 /* DemoResult.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoResult.swift; sourceTree = "<group>"; };
+		E3AF36C0587A0BB81C3A5F50 /* DemoViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoViewController.swift; sourceTree = "<group>"; };
 		E99BA72C15D1884C0B1E5444 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
+		F1D968EEFB9FA2F9572D2D21 /* DemoPerformer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoPerformer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -67,30 +129,71 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C0343CAAEF443B61427014A1 /* Pods_HealthKitReporter_Example.framework in Frameworks */,
 				179DA3B125250601003A2C22 /* HealthKit.framework in Frameworks */,
+				E6F5815BBA0B5A7DB9893315 /* HealthKitReporter in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		607FACE21AFB9204008FA782 /* Frameworks */ = {
+		CBE4EABE27654744AEF72623 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E98E55B8B5FB6C7A64A3DB25 /* Pods_HealthKitReporter_Tests.framework in Frameworks */,
+				0775C0479A7444DC8FB800AF /* Foundation.framework in Frameworks */,
+				674CBD1893A9EFF7386D7989 /* HealthKitReporter in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		017E28B94863D1FDD25C69CA /* Demo */ = {
+			isa = PBXGroup;
+			children = (
+				78574B0DE430F32780E70D46 /* DemoCell.swift */,
+				83CB809F903CB6AF6CF5E3BC /* DemoHeaderView.swift */,
+				DA62FEEBED8ADC6E8B2A49A3 /* DemoResult.swift */,
+				1619DC4A33FE5CBB92213A85 /* DemoRow.swift */,
+				BFB16590C7872C5419BBD62D /* DemoSection.swift */,
+				8DB0CE9F810F0BE3697A5E06 /* DemoView.swift */,
+				E3AF36C0587A0BB81C3A5F50 /* DemoViewController.swift */,
+				9778DFE1D9633B197827F125 /* DemoViewModel.swift */,
+				4B103E0B288EFF86C60FFAE6 /* DemoSectionHeaderView.swift */,
+			);
+			path = Demo;
+			sourceTree = "<group>";
+		};
 		17FB97D825813A150092B9E9 /* Service */ = {
 			isa = PBXGroup;
 			children = (
 				17FB97D02581399C0092B9E9 /* LocalNotificationManager.swift */,
 				17FB97D925813A250092B9E9 /* LocalNotification.swift */,
-				783B1F742840FDF100B2B690 /* HealthKitReporterService.swift */,
+				831CAB0A312C48E5713E6AAF /* AuthorizationDemos.swift */,
+				F1D968EEFB9FA2F9572D2D21 /* DemoPerformer.swift */,
+				0E94B4AA9F04E3B682573F96 /* DemoSamples.swift */,
+				2091E65F20470315B7CE52AC /* Extensions+HealthKitReporter.swift */,
+				9B1A41E35678FC29B46044C2 /* Extensions+NSPredicate.swift */,
+				1F2A75198314747587C8AF62 /* Extensions+Sequence.swift */,
+				26F305D5C0C878EEA203AE98 /* HealthKitReporterService.swift */,
+				50903794B3083DFFBD2E410E /* LiveQueries.swift */,
+				C1195AF66845E5204246F9A7 /* ManagerDemos.swift */,
+				9127C5684F3F1B80DFA628A0 /* ObserverDemos.swift */,
+				3210B57F8ADF82F0E89BF5F8 /* ReaderDemos.swift */,
+				169B453CE6C1B2A0CCC35EB6 /* RecordsDemos.swift */,
+				2711930C03A6CF07308CA1F2 /* SeedingDemos.swift */,
+				070BD0EBAE78B36F6353742C /* StatisticsDemos.swift */,
+				1A176DB429BA8C55C3132CA3 /* WriterDemos.swift */,
+				06470CCEF42ED44D57F72157 /* Extensions+String.swift */,
+				24E2CE50725920879C6CC967 /* Extensions+Encodable.swift */,
 			);
-			name = Service;
+			path = Service;
+			sourceTree = "<group>";
+		};
+		463E276114BADFEDC2B011FB /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+				D9FEAFB977B5FD819D58FB6C /* Foundation.framework */,
+			);
+			name = watchOS;
 			sourceTree = "<group>";
 		};
 		607FACC71AFB9204008FA782 = {
@@ -98,12 +201,11 @@
 			children = (
 				04F570C725DC5EC80084336C /* .swiftlint.yml */,
 				179DA3AF25250601003A2C22 /* HealthKitReporter_Example.entitlements */,
-				607FACF51AFB993E008FA782 /* Podspec Metadata */,
+				607FACF51AFB993E008FA782 /* Metadata */,
 				607FACD21AFB9204008FA782 /* HealthKitReporter_Example */,
-				607FACE81AFB9204008FA782 /* Tests */,
 				607FACD11AFB9204008FA782 /* Products */,
-				ED99D66C698BC8010F87CB88 /* Pods */,
 				EFEE644578DD36BEA5CC9322 /* Frameworks */,
+				929908072B11F4DF14FAFADE /* HealthKitReporterWatch */,
 			);
 			sourceTree = "<group>";
 		};
@@ -111,7 +213,7 @@
 			isa = PBXGroup;
 			children = (
 				607FACD01AFB9204008FA782 /* HealthKitReporter_Example.app */,
-				607FACE51AFB9204008FA782 /* HealthKitReporter_Tests.xctest */,
+				5CD9502953B49AA83BC74E74 /* HealthKitReporterWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -121,11 +223,10 @@
 			children = (
 				17FB97D825813A150092B9E9 /* Service */,
 				607FACD51AFB9204008FA782 /* AppDelegate.swift */,
-				607FACD71AFB9204008FA782 /* ViewController.swift */,
-				607FACD91AFB9204008FA782 /* Main.storyboard */,
 				607FACDC1AFB9204008FA782 /* Images.xcassets */,
 				607FACDE1AFB9204008FA782 /* LaunchScreen.xib */,
 				607FACD31AFB9204008FA782 /* Supporting Files */,
+				017E28B94863D1FDD25C69CA /* Demo */,
 			);
 			name = HealthKitReporter_Example;
 			path = HealthKitReporter;
@@ -139,53 +240,35 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		607FACE81AFB9204008FA782 /* Tests */ = {
+		607FACF51AFB993E008FA782 /* Metadata */ = {
 			isa = PBXGroup;
 			children = (
-				607FACEB1AFB9204008FA782 /* Tests.swift */,
-				607FACE91AFB9204008FA782 /* Supporting Files */,
-			);
-			path = Tests;
-			sourceTree = "<group>";
-		};
-		607FACE91AFB9204008FA782 /* Supporting Files */ = {
-			isa = PBXGroup;
-			children = (
-				607FACEA1AFB9204008FA782 /* Info.plist */,
-			);
-			name = "Supporting Files";
-			sourceTree = "<group>";
-		};
-		607FACF51AFB993E008FA782 /* Podspec Metadata */ = {
-			isa = PBXGroup;
-			children = (
-				8274ECC55EA5E895980E76E1 /* HealthKitReporter.podspec */,
 				17B76BF9255C501100A62E96 /* CHANGELOG.md */,
 				17B76BF7255C501100A62E96 /* CODE_OF_CONDUCT.md */,
 				17B76BF8255C501100A62E96 /* CONTRIBUTING.md */,
 				784CB4452F8A563A8EC84C82 /* README.md */,
 				E99BA72C15D1884C0B1E5444 /* LICENSE */,
 			);
-			name = "Podspec Metadata";
+			name = Metadata;
 			sourceTree = "<group>";
 		};
-		ED99D66C698BC8010F87CB88 /* Pods */ = {
+		929908072B11F4DF14FAFADE /* HealthKitReporterWatch */ = {
 			isa = PBXGroup;
 			children = (
-				18B9502231E7C5A897312197 /* Pods-HealthKitReporter_Example.debug.xcconfig */,
-				537879F82DA60D94091A8E1E /* Pods-HealthKitReporter_Example.release.xcconfig */,
-				11FF9B66454122EEE8369E7C /* Pods-HealthKitReporter_Tests.debug.xcconfig */,
-				7003F1C7C75718FEDF8637AF /* Pods-HealthKitReporter_Tests.release.xcconfig */,
+				4A74A54802A8F0D920E648D3 /* HealthKitReporterWatchApp.swift */,
+				D50B30F25074366B11C222EC /* WatchAppDelegate.swift */,
+				CBDD86B3529124CD16E5584C /* WorkoutSession.swift */,
+				399B47909B1CB7776672347C /* WorkoutView.swift */,
+				4225B1F2FA7288FF2B5908B1 /* HealthKitReporterWatch.entitlements */,
 			);
-			path = Pods;
+			path = HealthKitReporterWatch;
 			sourceTree = "<group>";
 		};
 		EFEE644578DD36BEA5CC9322 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				179DA3B025250601003A2C22 /* HealthKit.framework */,
-				9E025C132111D8252E831EEC /* Pods_HealthKitReporter_Example.framework */,
-				15F8173830CFE392F3EA6A3D /* Pods_HealthKitReporter_Tests.framework */,
+				463E276114BADFEDC2B011FB /* watchOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -197,40 +280,44 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 607FACEF1AFB9204008FA782 /* Build configuration list for PBXNativeTarget "HealthKitReporter_Example" */;
 			buildPhases = (
-				A78D157DCA8AAC6A5E1FA2A6 /* [CP] Check Pods Manifest.lock */,
 				607FACCC1AFB9204008FA782 /* Sources */,
 				607FACCD1AFB9204008FA782 /* Frameworks */,
 				607FACCE1AFB9204008FA782 /* Resources */,
-				182ECA17E28929626E5E65ED /* [CP] Embed Pods Frameworks */,
-				04F570C625DC5E930084336C /* ShellScript */,
+				04F570C625DC5E930084336C /* SwiftLint */,
+				9879F941837E4C5DEACFC021 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				EC567FB538DBDDFFDCE90283 /* PBXTargetDependency */,
 			);
 			name = HealthKitReporter_Example;
+			packageProductDependencies = (
+				CB29EA5850873314422F3F49 /* HealthKitReporter */,
+			);
 			productName = HealthKitReporter;
 			productReference = 607FACD01AFB9204008FA782 /* HealthKitReporter_Example.app */;
 			productType = "com.apple.product-type.application";
 		};
-		607FACE41AFB9204008FA782 /* HealthKitReporter_Tests */ = {
+		E5D2EE5702AB2A511D84D548 /* HealthKitReporterWatch */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 607FACF21AFB9204008FA782 /* Build configuration list for PBXNativeTarget "HealthKitReporter_Tests" */;
+			buildConfigurationList = 42D936D650B9ED50E482A11A /* Build configuration list for PBXNativeTarget "HealthKitReporterWatch" */;
 			buildPhases = (
-				2E60917D0B0A6E649A437C82 /* [CP] Check Pods Manifest.lock */,
-				607FACE11AFB9204008FA782 /* Sources */,
-				607FACE21AFB9204008FA782 /* Frameworks */,
-				607FACE31AFB9204008FA782 /* Resources */,
+				7E2767CE8CF69FEE1E1A87A8 /* Sources */,
+				CBE4EABE27654744AEF72623 /* Frameworks */,
+				A66466442D7CE86DFF6FB4DC /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				607FACE71AFB9204008FA782 /* PBXTargetDependency */,
 			);
-			name = HealthKitReporter_Tests;
-			productName = Tests;
-			productReference = 607FACE51AFB9204008FA782 /* HealthKitReporter_Tests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
+			name = HealthKitReporterWatch;
+			packageProductDependencies = (
+				F4C4ACD184EFE2E22AFFB9F2 /* HealthKitReporter */,
+			);
+			productName = HealthKitReporterWatch;
+			productReference = 5CD9502953B49AA83BC74E74 /* HealthKitReporterWatch.app */;
+			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
@@ -240,24 +327,22 @@
 			attributes = {
 				LastSwiftUpdateCheck = 0830;
 				LastUpgradeCheck = 1200;
-				ORGANIZATIONNAME = CocoaPods;
+				ORGANIZATIONNAME = "";
 				TargetAttributes = {
 					607FACCF1AFB9204008FA782 = {
 						CreatedOnToolsVersion = 6.3.1;
-						DevelopmentTeam = 2539QS76GX;
 						LastSwiftMigration = 1200;
-						ProvisioningStyle = Automatic;
 					};
 					607FACE41AFB9204008FA782 = {
 						CreatedOnToolsVersion = 6.3.1;
-						DevelopmentTeam = 2539QS76GX;
+						DevelopmentTeam = MAVP5V2N7V;
 						LastSwiftMigration = 1200;
 						TestTargetID = 607FACCF1AFB9204008FA782;
 					};
 				};
 			};
 			buildConfigurationList = 607FACCB1AFB9204008FA782 /* Build configuration list for PBXProject "HealthKitReporter" */;
-			compatibilityVersion = "Xcode 3.2";
+			compatibilityVersion = "Xcode 15.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -265,12 +350,15 @@
 				Base,
 			);
 			mainGroup = 607FACC71AFB9204008FA782;
+			packageReferences = (
+				293E957C8B8CCDE7046A624A /* XCLocalSwiftPackageReference ".." */,
+			);
 			productRefGroup = 607FACD11AFB9204008FA782 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				607FACCF1AFB9204008FA782 /* HealthKitReporter_Example */,
-				607FACE41AFB9204008FA782 /* HealthKitReporter_Tests */,
+				E5D2EE5702AB2A511D84D548 /* HealthKitReporterWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -280,13 +368,12 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				607FACDB1AFB9204008FA782 /* Main.storyboard in Resources */,
 				607FACE01AFB9204008FA782 /* LaunchScreen.xib in Resources */,
 				607FACDD1AFB9204008FA782 /* Images.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		607FACE31AFB9204008FA782 /* Resources */ = {
+		A66466442D7CE86DFF6FB4DC /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -296,8 +383,9 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		04F570C625DC5E930084336C /* ShellScript */ = {
+		04F570C625DC5E930084336C /* SwiftLint */ = {
 			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
 			files = (
 			);
@@ -305,75 +393,14 @@
 			);
 			inputPaths = (
 			);
+			name = SwiftLint;
 			outputFileListPaths = (
 			);
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nif which swiftlint >/dev/null; then\n  swiftlint\nelse\n  echo \"warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint\"\nfi\n";
-		};
-		182ECA17E28929626E5E65ED /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-HealthKitReporter_Example/Pods-HealthKitReporter_Example-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/HealthKitReporter/HealthKitReporter.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/HealthKitReporter.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-HealthKitReporter_Example/Pods-HealthKitReporter_Example-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		2E60917D0B0A6E649A437C82 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-HealthKitReporter_Tests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		A78D157DCA8AAC6A5E1FA2A6 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-HealthKitReporter_Example-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
+			shellScript = "# Lints the whole repository with its .swiftlint.yml, as CI does\nif which swiftlint >/dev/null; then\n  cd \"${SRCROOT}/..\" && swiftlint lint --quiet\nelse\n  echo \"warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -384,39 +411,59 @@
 			files = (
 				17FB97DA25813A250092B9E9 /* LocalNotification.swift in Sources */,
 				17FB97D12581399C0092B9E9 /* LocalNotificationManager.swift in Sources */,
-				607FACD81AFB9204008FA782 /* ViewController.swift in Sources */,
-				783B1F752840FDF100B2B690 /* HealthKitReporterService.swift in Sources */,
 				607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */,
+				177A689D26198F15435C0353 /* DemoCell.swift in Sources */,
+				53F21E22BCAF950177B7CCE9 /* DemoHeaderView.swift in Sources */,
+				A6D7C9CDECA7F7E09D94D4CD /* DemoResult.swift in Sources */,
+				3CE3BFA8F0756058C3670C13 /* DemoRow.swift in Sources */,
+				3C1F425779E73FF7028F9890 /* DemoSection.swift in Sources */,
+				A6AD053525AD15D77ABB0F46 /* DemoView.swift in Sources */,
+				48455D0340F3A069DACC669E /* DemoViewController.swift in Sources */,
+				ECEA117B619BAC74A17F10ED /* DemoViewModel.swift in Sources */,
+				2E1F4EBBF4CFAB5C8C54A774 /* AuthorizationDemos.swift in Sources */,
+				79D38A611469DF8B137672C5 /* DemoPerformer.swift in Sources */,
+				056272BAFDB0E01E55F72269 /* DemoSamples.swift in Sources */,
+				0F857CA510AADA16A3308649 /* Extensions+HealthKitReporter.swift in Sources */,
+				851FB4AE717EF8869E4CA6E4 /* Extensions+NSPredicate.swift in Sources */,
+				A63CA83278161A7ABD306DDD /* Extensions+Sequence.swift in Sources */,
+				BE602FE58B41A2CABA79C73F /* HealthKitReporterService.swift in Sources */,
+				888EC253105DE02032668BE6 /* LiveQueries.swift in Sources */,
+				576F76E3D92152EF61ACE43A /* ManagerDemos.swift in Sources */,
+				BB3D2988B7C86A7A836EEF8E /* ObserverDemos.swift in Sources */,
+				DA6428C07EBFC785EE444D8E /* ReaderDemos.swift in Sources */,
+				2BDE720567D8647A1A84168B /* RecordsDemos.swift in Sources */,
+				AE5A04A51E92F5CEFD47772A /* SeedingDemos.swift in Sources */,
+				90F47831AD5EEBC2902E5632 /* StatisticsDemos.swift in Sources */,
+				D9E5DA09CCFD8FCB44918A89 /* WriterDemos.swift in Sources */,
+				77C7B8B5021356F6A9536FD2 /* Extensions+String.swift in Sources */,
+				C1F799065E5417D08A957DB2 /* Extensions+Encodable.swift in Sources */,
+				76B5473E561501E6A15874C5 /* DemoSectionHeaderView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		607FACE11AFB9204008FA782 /* Sources */ = {
+		7E2767CE8CF69FEE1E1A87A8 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				607FACEC1AFB9204008FA782 /* Tests.swift in Sources */,
+				FA346A3AC34BAE92AE078786 /* HealthKitReporterWatchApp.swift in Sources */,
+				7CC9EFF65B542E9EDA1E64FA /* WatchAppDelegate.swift in Sources */,
+				99834C60B8BDC829B01F4525 /* WorkoutSession.swift in Sources */,
+				0C20C180806A2920BF058A5C /* WorkoutView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		607FACE71AFB9204008FA782 /* PBXTargetDependency */ = {
+		EC567FB538DBDDFFDCE90283 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 607FACCF1AFB9204008FA782 /* HealthKitReporter_Example */;
-			targetProxy = 607FACE61AFB9204008FA782 /* PBXContainerItemProxy */;
+			name = HealthKitReporterWatch;
+			target = E5D2EE5702AB2A511D84D548 /* HealthKitReporterWatch */;
+			targetProxy = AC746AC60A2670C5A8A6B375 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
-		607FACD91AFB9204008FA782 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				607FACDA1AFB9204008FA782 /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
 		607FACDE1AFB9204008FA782 /* LaunchScreen.xib */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -477,7 +524,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 3.0.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -528,7 +575,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 3.0.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
@@ -539,101 +586,119 @@
 		};
 		607FACF01AFB9204008FA782 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 18B9502231E7C5A897312197 /* Pods-HealthKitReporter_Example.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = HealthKitReporter_Example.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 2539QS76GX;
+				DEVELOPMENT_TEAM = 22XJH423PD;
 				INFOPLIST_FILE = HealthKitReporter/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = com.thetaheai.healthdemo;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.kvs.demo.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
 		607FACF11AFB9204008FA782 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 537879F82DA60D94091A8E1E /* Pods-HealthKitReporter_Example.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = HealthKitReporter_Example.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 2539QS76GX;
+				DEVELOPMENT_TEAM = 22XJH423PD;
 				INFOPLIST_FILE = HealthKitReporter/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = com.thetaheai.healthdemo;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.kvs.demo.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
-		607FACF31AFB9204008FA782 /* Debug */ = {
+		99EB4805C23D5B8A0313DF26 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 11FF9B66454122EEE8369E7C /* Pods-HealthKitReporter_Tests.debug.xcconfig */;
 			buildSettings = {
-				DEVELOPMENT_TEAM = 2539QS76GX;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
-					"$(inherited)",
-				);
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				INFOPLIST_FILE = Tests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.thetaheai.healthdemo.test;
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HealthKitReporterWatch/HealthKitReporterWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MAVP5V2N7V;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = HealthKitReporter;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "This app reads your heart rate during the demo workout";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "This app saves the demo workout to Health";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "com.kvs.demo.HealthKitReporter-Example";
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.kvs.demo.HealthKitReporter-Example.watchkitapp";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HealthKitReporter_Example.app/HealthKitReporter_Example";
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		99EED7B7D94EF2AB08FD2588 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HealthKitReporterWatch/HealthKitReporterWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MAVP5V2N7V;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = HealthKitReporter;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "This app reads your heart rate during the demo workout";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "This app saves the demo workout to Health";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "com.kvs.demo.HealthKitReporter-Example";
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.kvs.demo.HealthKitReporter-Example.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Debug;
-		};
-		607FACF41AFB9204008FA782 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7003F1C7C75718FEDF8637AF /* Pods-HealthKitReporter_Tests.release.xcconfig */;
-			buildSettings = {
-				DEVELOPMENT_TEAM = 2539QS76GX;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
-					"$(inherited)",
-				);
-				INFOPLIST_FILE = Tests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.thetaheai.healthdemo.test;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
-				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HealthKitReporter_Example.app/HealthKitReporter_Example";
-			};
-			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		42D936D650B9ED50E482A11A /* Build configuration list for PBXNativeTarget "HealthKitReporterWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				99EB4805C23D5B8A0313DF26 /* Release */,
+				99EED7B7D94EF2AB08FD2588 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		607FACCB1AFB9204008FA782 /* Build configuration list for PBXProject "HealthKitReporter" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -652,16 +717,27 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		607FACF21AFB9204008FA782 /* Build configuration list for PBXNativeTarget "HealthKitReporter_Tests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				607FACF31AFB9204008FA782 /* Debug */,
-				607FACF41AFB9204008FA782 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		293E957C8B8CCDE7046A624A /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CB29EA5850873314422F3F49 /* HealthKitReporter */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 293E957C8B8CCDE7046A624A /* XCLocalSwiftPackageReference ".." */;
+			productName = HealthKitReporter;
+		};
+		F4C4ACD184EFE2E22AFFB9F2 /* HealthKitReporter */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 293E957C8B8CCDE7046A624A /* XCLocalSwiftPackageReference ".." */;
+			productName = HealthKitReporter;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 607FACC81AFB9204008FA782 /* Project object */;
 }

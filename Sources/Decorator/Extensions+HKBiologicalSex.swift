@@ -7,8 +7,9 @@
 
 import HealthKit
 
-extension HKBiologicalSex: @retroactive CustomStringConvertible {
-    public var description: String {
+extension HKBiologicalSex {
+    /// Name of the value in payload strings
+    var label: String {
         switch self {
         case .notSet:
             return "na"
@@ -19,7 +20,7 @@ extension HKBiologicalSex: @retroactive CustomStringConvertible {
         case .other:
             return "Other"
         @unknown default:
-            fatalError()
+            return "Unknown"
         }
     }
 }

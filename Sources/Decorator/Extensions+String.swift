@@ -64,3 +64,15 @@ public extension String {
         return date
     }
 }
+extension String {
+    /// Seconds since 1970 of this ISO 8601 date, with or without fractional seconds, or nil
+    var iso8601Timestamp: Double? {
+        let formatter = ISO8601DateFormatter()
+        if let date = formatter.date(from: self) {
+            return date.timeIntervalSince1970
+        }
+        // Dart and JavaScript write fractional seconds, which the default options reject
+        formatter.formatOptions.insert(.withFractionalSeconds)
+        return formatter.date(from: self)?.timeIntervalSince1970
+    }
+}

@@ -136,13 +136,78 @@ class MetadataTests: XCTestCase {
         XCTAssertEqual(sut["HKAverageMETs"] as? Double, 4.5)
         XCTAssertEqual(
             sut["HKDateOfEarliestDataUsedForEstimate"] as? NSDictionary,
-            ["timestamp": 1626884800] as NSDictionary
+            ["timestamp": 1626884800, "iso8601": "2021-07-21T16:26:40Z"] as NSDictionary
         )
         XCTAssertEqual(
             sut["HKHeartRateEventThreshold"] as? NSDictionary,
             ["value": 120, "unit": "count/min"] as NSDictionary
         )
         XCTAssertEqual(try decode(Metadata.self, from: sut as? [String: Any] ?? [:]), expected)
+    }
+    /// A date arrives as seconds since 1970, as an ISO 8601 string, or as both; the timestamp wins
+    func testCreateFromDictionaryWithDateForms() throws {
+        let sut = try Metadata.make(from: [
+            "timestamp": ["timestamp": 1626884800.5],
+            "iso8601": ["iso8601": "2021-07-21T16:26:40Z"],
+            "offset": ["iso8601": "2021-07-21T18:26:40+02:00"],
+            "fraction": ["iso8601": "2021-07-21T16:26:40.500Z"],
+            "both": ["timestamp": 1626884800.5, "iso8601": "2021-07-21T16:26:40Z"],
+            "disagreeing": ["timestamp": 1626884800, "iso8601": "1999-01-01T00:00:00Z"]
+        ])
+        let expected: Metadata = [
+            "timestamp": .date(timestamp: 1626884800.5),
+            "iso8601": .date(timestamp: 1626884800),
+            "offset": .date(timestamp: 1626884800),
+            "fraction": .date(timestamp: 1626884800.5),
+            "both": .date(timestamp: 1626884800.5),
+            "disagreeing": .date(timestamp: 1626884800)
+        ]
+        XCTAssertEqual(sut, expected)
+    }
+    func testDecodeDateForms() throws {
+        let sut = try decode(
+            Metadata.self,
+            from: [
+                "timestamp": ["timestamp": 1626884800.5],
+                "iso8601": ["iso8601": "2021-07-21T16:26:40Z"],
+                "fraction": ["iso8601": "2021-07-21T16:26:40.500Z"],
+                "both": ["timestamp": 1626884800.5, "iso8601": "2021-07-21T16:26:40Z"]
+            ]
+        )
+        let expected: Metadata = [
+            "timestamp": .date(timestamp: 1626884800.5),
+            "iso8601": .date(timestamp: 1626884800),
+            "fraction": .date(timestamp: 1626884800.5),
+            "both": .date(timestamp: 1626884800.5)
+        ]
+        XCTAssertEqual(sut, expected)
+    }
+    /// The ISO 8601 string carries whole seconds; the timestamp keeps the fraction
+    func testEncodeDateWithFractionalSeconds() throws {
+        let sut = try json(Metadata(["date": .date(timestamp: 1626884800.5)]))
+        XCTAssertEqual(
+            sut["date"] as? NSDictionary,
+            ["timestamp": 1626884800.5, "iso8601": "2021-07-21T16:26:40Z"] as NSDictionary
+        )
+    }
+    /// Infinity and NaN have no calendar date, so only the timestamp is written
+    func testEncodeNonFiniteDateWithoutISO8601() throws {
+        let sut = try json(
+            Metadata(["past": .date(timestamp: -.infinity), "unknown": .date(timestamp: .nan)])
+        )
+        XCTAssertEqual(sut["past"] as? NSDictionary, ["timestamp": "-Infinity"] as NSDictionary)
+        XCTAssertEqual(sut["unknown"] as? NSDictionary, ["timestamp": "NaN"] as NSDictionary)
+    }
+    func testCreateFromDictionaryWithInvalidDateThrows() throws {
+        assertInvalidValue(try Metadata.make(from: ["key": ["iso8601": "yesterday"]]))
+        assertInvalidValue(try Metadata.make(from: ["key": ["iso8601": 1626884800]]))
+        assertInvalidValue(
+            try Metadata.make(from: ["key": ["timestamp": "1626884800", "iso8601": "2021-07-21T16:26:40Z"]])
+        )
+        assertInvalidValue(try Metadata.make(from: ["key": ["timestamp": 1626884800, "unit": "s"]]))
+    }
+    func testDecodeInvalidISO8601DateThrows() throws {
+        XCTAssertThrowsError(try decode(Metadata.self, from: ["key": ["iso8601": "yesterday"]]))
     }
     func testCreateFromDictionaryWithUnsupportedValueThrows() throws {
         assertInvalidValue(try Metadata.make(from: ["key": [1, 2]]))

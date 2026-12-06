@@ -10,7 +10,9 @@ import HealthKit
 /**
  Sample metadata: a dictionary whose values may mix strings, numbers, booleans, dates and quantities.
  Encodes as a flat JSON object: strings, numbers and booleans as JSON values,
- a date as `{"timestamp": <seconds since 1970>}` and a quantity as `{"value": <number>, "unit": <unit>}`.
+ a date as `{"timestamp": <seconds since 1970>, "iso8601": <ISO 8601 string>}`
+ and a quantity as `{"value": <number>, "unit": <unit>}`.
+ A date is read from either key; when both are present the timestamp wins and `iso8601` is not read.
  */
 public struct Metadata: Codable, Equatable {
     /// **Metadata** value
@@ -59,7 +61,8 @@ extension Metadata: Payload {
      Makes **Metadata** from a dictionary shaped like the Flutter plugin sends it
      or like HealthKit stores it.
      - Parameter dictionary: values are **String**, **NSNumber** (number or boolean), **Date**,
-     **HKQuantity**, `["timestamp": NSNumber]` or `["value": NSNumber, "unit": String]`
+     **HKQuantity**, a date as `["timestamp": NSNumber]`, `["iso8601": String]` or both (the timestamp wins),
+     or `["value": NSNumber, "unit": String]`
      - Throws: HealthKitError.invalidValue for any other value
      */
     public static func make(from dictionary: [String: Any]) throws -> Metadata {
@@ -91,6 +94,7 @@ extension Metadata {
 extension Metadata.Value: Codable {
     private enum CodingKeys: String, CodingKey {
         case timestamp
+        case iso8601
         case value
         case unit
     }
@@ -116,6 +120,17 @@ extension Metadata.Value: Codable {
             self = .date(timestamp: timestamp)
             return
         }
+        if let iso8601 = try container.decodeIfPresent(String.self, forKey: .iso8601) {
+            guard let timestamp = iso8601.iso8601Timestamp else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .iso8601,
+                    in: container,
+                    debugDescription: "Invalid ISO 8601 date: \(iso8601)"
+                )
+            }
+            self = .date(timestamp: timestamp)
+            return
+        }
         self = .quantity(
             value: try container.decode(Double.self, forKey: .value),
             unit: try container.decode(String.self, forKey: .unit)
@@ -136,6 +151,10 @@ extension Metadata.Value: Codable {
         case .date(let timestamp):
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(timestamp, forKey: .timestamp)
+            // A non-finite timestamp has no calendar date to spell
+            if timestamp.isFinite {
+                try container.encode(timestamp.asISO8601, forKey: .iso8601)
+            }
         case .quantity(let value, let unit):
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(value, forKey: .value)
@@ -200,6 +219,9 @@ extension Metadata.Value {
         return units + [.count()]
     }
 
+    /// Keys of a date sent as a dictionary: seconds since 1970, an ISO 8601 string, or both
+    private static let dateKeys: Set<String> = ["timestamp", "iso8601"]
+
     init?(_ element: Any) {
         switch element {
         case let string as String:
@@ -216,8 +238,13 @@ extension Metadata.Value {
             }
             self = .quantity(value: quantity.doubleValue(for: unit), unit: unit.unitString)
         case let dictionary as [String: Any]:
-            if let timestamp = dictionary["timestamp"] as? NSNumber, dictionary.count == 1 {
+            let keys = Set(dictionary.keys)
+            if let timestamp = dictionary["timestamp"] as? NSNumber, keys.isSubset(of: Self.dateKeys) {
                 self = .date(timestamp: timestamp.doubleValue)
+            } else if
+                let timestamp = (dictionary["iso8601"] as? String)?.iso8601Timestamp,
+                dictionary.count == 1 {
+                self = .date(timestamp: timestamp)
             } else if
                 let value = dictionary["value"] as? NSNumber,
                 let unit = dictionary["unit"] as? String,

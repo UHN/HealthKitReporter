@@ -146,15 +146,18 @@ Here is a sample response for steps:
 }
 ```
 
-Metadata encodes as a flat object. Strings, numbers and booleans are plain JSON values, a date is `{"timestamp": <seconds since 1970>}` and a quantity is `{"value": <number>, "unit": <unit>}`:
+Metadata encodes as a flat object. Strings, numbers and booleans are plain JSON values, a date is `{"timestamp": <seconds since 1970>, "iso8601": <ISO 8601 string in UTC>}` and a quantity is `{"value": <number>, "unit": <unit>}`:
 
 ```json
 "metadata" : {
   "HKTimeZone" : "Europe/Berlin",
   "HKWasUserEntered" : true,
+  "HKDateOfEarliestDataUsedForEstimate" : { "timestamp" : 1626884800, "iso8601" : "2021-07-21T16:26:40Z" },
   "HKHeartRateEventThreshold" : { "value" : 120, "unit" : "count/min" }
 }
 ```
+
+`make(from:)` and decoding accept a date with either key or both; when both are present the timestamp wins. A non-finite timestamp is written without `iso8601`.
 
 Timestamps are seconds since 1970. JSON has no infinity or NaN, so `encoded()` writes non-finite numbers as the strings `"Infinity"`, `"-Infinity"` and `"NaN"`, which Dart's `double.parse` and JavaScript's `Number` accept.
 

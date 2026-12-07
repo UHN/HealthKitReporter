@@ -1,6 +1,6 @@
 # Changelog
 
-## [4.2.0](https://github.com/UHN/HealthKitReporter/compare/4.1.1...4.2.0) (2026-12-07)
+## [4.2.0] - 07.12.2026.
 
 
 ### Features

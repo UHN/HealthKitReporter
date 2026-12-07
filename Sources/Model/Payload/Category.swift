@@ -7,13 +7,16 @@
 
 import HealthKit
 
+/// **Category** a category sample, e.g. sleep analysis or a symptom
 public struct Category: Identifiable, Sample {
+    /// The value part of **Category**, with its metadata
     public struct Harmonized: Codable {
         public let value: Int
         public let description: String
         public let detail: String
         public let metadata: Metadata?
 
+        /// Creates the **Harmonized** from its fields
         public init(
             value: Int,
             description: String,
@@ -23,9 +26,10 @@ public struct Category: Identifiable, Sample {
             self.value = value
             self.description = description
             self.detail = detail
-            self.metadata = metadata 
+            self.metadata = metadata
         }
 
+        /// A copy with the given fields replaced; nil keeps the current value
         public func copyWith(
             value: Int? = nil,
             description: String? = nil,
@@ -59,7 +63,12 @@ public struct Category: Identifiable, Sample {
         self.harmonized = try categorySample.harmonize()
     }
 
+    /**
+     Creates the payload. **uuid** names the stored sample; a new one by default,
+     since HealthKit gives every saved sample its own
+     */
     public init(
+        uuid: String = UUID().uuidString,
         identifier: String,
         startTimestamp: Double,
         endTimestamp: Double,
@@ -67,7 +76,7 @@ public struct Category: Identifiable, Sample {
         sourceRevision: SourceRevision,
         harmonized: Harmonized
     ) {
-        self.uuid = UUID().uuidString
+        self.uuid = uuid
         self.identifier = identifier
         self.startTimestamp = startTimestamp
         self.endTimestamp = endTimestamp
@@ -76,7 +85,9 @@ public struct Category: Identifiable, Sample {
         self.harmonized = harmonized
     }
 
+    /// A copy with the given fields replaced; nil keeps the current value, including the **uuid**
     public func copyWith(
+        uuid: String? = nil,
         identifier: String? = nil,
         startTimestamp: Double? = nil,
         endTimestamp: Double? = nil,
@@ -85,6 +96,7 @@ public struct Category: Identifiable, Sample {
         harmonized: Harmonized? = nil
     ) -> Category {
         return Category(
+            uuid: uuid ?? self.uuid,
             identifier: identifier ?? self.identifier,
             startTimestamp: startTimestamp ?? self.startTimestamp,
             endTimestamp: endTimestamp ?? self.endTimestamp,
@@ -97,10 +109,17 @@ public struct Category: Identifiable, Sample {
 // MARK: - Original
 extension Category: Original {
     func asOriginal() throws -> HKCategorySample {
-        guard let type = identifier.objectType?.original as? HKCategoryType else {
+        try startTimestamp.checkInterval(to: endTimestamp)
+        guard let type = identifier.objectType?.hkObjectType as? HKCategoryType else {
             throw HealthKitError.invalidType(
                 "Category type identifier: \(identifier) could not be formatted"
             )
+        }
+        guard
+            let value = try CategoryType.make(from: identifier).describedValue(harmonized.value),
+            value.detail != "Unknown"
+        else {
+            throw HealthKitError.invalidValue("Value \(harmonized.value) is not valid for \(identifier)")
         }
         return HKCategorySample(
             type: type,
@@ -108,12 +127,17 @@ extension Category: Original {
             start: startTimestamp.asDate,
             end: endTimestamp.asDate,
             device: device?.asOriginal(),
-            metadata: harmonized.metadata?.original
+            metadata: try harmonized.metadata?.asOriginal()
         )
     }
 }
 // MARK: - Payload
 extension Category: Payload {
+    /**
+     Makes a **Category** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(from dictionary: [String: Any]) throws -> Category {
         guard
             let identifier = dictionary["identifier"] as? String,
@@ -126,6 +150,7 @@ extension Category: Payload {
         }
         let device = dictionary["device"] as? [String: Any]
         return Category(
+            uuid: dictionary.payloadUUID,
             identifier: identifier,
             startTimestamp: Double(truncating: startTimestamp),
             endTimestamp: Double(truncating: endTimestamp),
@@ -136,41 +161,25 @@ extension Category: Payload {
             harmonized: try Harmonized.make(from: harmonized)
         )
     }
-    public static func collect(from array: [Any]) throws -> [Category] {
-        var results = [Category]()
-        for element in array {
-            if let dictionary = element as? [String: Any] {
-                let harmonized = try Category.make(from: dictionary)
-                results.append(harmonized)
-            }
-        }
-        return results
-    }
 }
 // MARK: - Factory
 extension Category {
-    public static func collect(results: [HKSample]) -> [Category] {
-        var samples = [Category]()
-        if let categorySamples = results as? [HKCategorySample] {
-            for categorySample in categorySamples {
-                do {
-                    let sample = try Category(
-                        categorySample: categorySample
-                    )
-                    samples.append(sample)
-                } catch {
-                    continue
-                }
-            }
+    static func collect(results: [HKSample]) throws -> [Category] {
+        return try results.converted { (sample: HKCategorySample) in
+            try Category(categorySample: sample)
         }
-        return samples
     }
 }
 // MARK: - Payload
 extension Category.Harmonized: Payload {
+    /**
+     Makes a **Category.Harmonized** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(from dictionary: [String: Any]) throws -> Category.Harmonized {
         guard
-            let value = dictionary["value"] as? Int,
+            let value = dictionary.int("value"),
             let description = dictionary["description"] as? String,
             let detail = dictionary["detail"] as? String
         else {
@@ -181,7 +190,7 @@ extension Category.Harmonized: Payload {
             value: value,
             description: description,
             detail: detail,
-            metadata: metadata?.asMetadata
+            metadata: try metadata.map(Metadata.make)
         )
     }
 }

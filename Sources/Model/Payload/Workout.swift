@@ -7,7 +7,9 @@
 
 import HealthKit
 
+/// **Workout** a workout with its events, totals, statistics and activities
 public struct Workout: Identifiable, Sample {
+    /// The value part of **Workout**, with its metadata
     public struct Harmonized: Codable {
         public let value: Int
         public let description: String
@@ -21,6 +23,7 @@ public struct Workout: Identifiable, Sample {
         public let totalFlightsClimbedUnit: String
         public let metadata: Metadata?
 
+        /// Creates the **Harmonized** from its fields
         public init(
             value: Int,
             description: String,
@@ -47,6 +50,7 @@ public struct Workout: Identifiable, Sample {
             self.metadata = metadata
         }
 
+        /// A copy with the given fields replaced; nil keeps the current value
         public func copyWith(
             value: Int? = nil,
             description: String? = nil,
@@ -68,7 +72,8 @@ public struct Workout: Identifiable, Sample {
                 totalDistance: totalDistance ?? self.totalDistance,
                 totalDistanceUnit: totalDistanceUnit ?? self.totalDistanceUnit,
                 totalSwimmingStrokeCount: totalSwimmingStrokeCount ?? self.totalSwimmingStrokeCount,
-                totalSwimmingStrokeCountUnit: totalSwimmingStrokeCountUnit ?? self.totalSwimmingStrokeCountUnit,
+                totalSwimmingStrokeCountUnit: totalSwimmingStrokeCountUnit
+                    ?? self.totalSwimmingStrokeCountUnit,
                 totalFlightsClimbed: totalFlightsClimbed ?? self.totalFlightsClimbed,
                 totalFlightsClimbedUnit: totalFlightsClimbedUnit ?? self.totalFlightsClimbedUnit,
                 metadata: metadata ?? self.metadata
@@ -85,6 +90,10 @@ public struct Workout: Identifiable, Sample {
     public let duration: Double
     public let workoutEvents: [WorkoutEvent]
     public let harmonized: Harmonized
+    /// statistics of every quantity type recorded during the workout, in SI units (iOS 16+)
+    public let statistics: [Statistics]?
+    /// activities of a multi-sport workout (iOS 16+)
+    public let activities: [WorkoutActivity]?
 
     init(workout: HKWorkout) throws {
         self.uuid = workout.uuid.uuidString
@@ -94,27 +103,29 @@ public struct Workout: Identifiable, Sample {
         self.device = Device(device: workout.device)
         self.sourceRevision = SourceRevision(sourceRevision: workout.sourceRevision)
         self.duration = workout.duration
-        guard #available(iOS 11.0, *) else {
-            throw HealthKitError.notAvailable(
-                "WorkoutEvents is not available for the current iOS"
-            )
+        self.workoutEvents = try (workout.workoutEvents ?? []).converted(name: \.parsingName) {
+            try WorkoutEvent(workoutEvent: $0)
         }
-        var workoutEvents = [WorkoutEvent]()
-        if let events = workout.workoutEvents {
-            for element in events {
-                do {
-                    let workoutEvent = try WorkoutEvent(workoutEvent: element)
-                    workoutEvents.append(workoutEvent)
-                } catch {
-                    continue
-                }
-            }
-        }
-        self.workoutEvents = workoutEvents
         self.harmonized = try workout.harmonize()
+        if #available(iOS 16.0, watchOS 9.0, *) {
+            self.statistics = try workout.allStatistics.values
+                .converted(name: \.parsingName) { try Statistics(statistics: $0) }
+                .sorted { $0.identifier < $1.identifier }
+            self.activities = try workout.workoutActivities.converted(name: \.parsingName) {
+                try WorkoutActivity(activity: $0)
+            }
+        } else {
+            self.statistics = nil
+            self.activities = nil
+        }
     }
 
+    /**
+     Creates the payload. **uuid** names the stored sample; a new one by default,
+     since HealthKit gives every saved sample its own
+     */
     public init(
+        uuid: String = UUID().uuidString,
         identifier: String,
         startTimestamp: Double,
         endTimestamp: Double,
@@ -122,9 +133,11 @@ public struct Workout: Identifiable, Sample {
         sourceRevision: SourceRevision,
         duration: Double,
         workoutEvents: [WorkoutEvent],
-        harmonized: Harmonized
+        harmonized: Harmonized,
+        statistics: [Statistics]? = nil,
+        activities: [WorkoutActivity]? = nil
     ) {
-        self.uuid = UUID().uuidString
+        self.uuid = uuid
         self.identifier = identifier
         self.startTimestamp = startTimestamp
         self.endTimestamp = endTimestamp
@@ -133,9 +146,13 @@ public struct Workout: Identifiable, Sample {
         self.duration = duration
         self.workoutEvents = workoutEvents
         self.harmonized = harmonized
+        self.statistics = statistics
+        self.activities = activities
     }
 
+    /// A copy with the given fields replaced; nil keeps the current value, including the **uuid**
     public func copyWith(
+        uuid: String? = nil,
         identifier: String? = nil,
         startTimestamp: Double? = nil,
         endTimestamp: Double? = nil,
@@ -143,9 +160,12 @@ public struct Workout: Identifiable, Sample {
         sourceRevision: SourceRevision? = nil,
         duration: Double? = nil,
         workoutEvents: [WorkoutEvent]? = nil,
-        harmonized: Harmonized? = nil
+        harmonized: Harmonized? = nil,
+        statistics: [Statistics]? = nil,
+        activities: [WorkoutActivity]? = nil
     ) -> Workout {
         return Workout(
+            uuid: uuid ?? self.uuid,
             identifier: identifier ?? self.identifier,
             startTimestamp: startTimestamp ?? self.startTimestamp,
             endTimestamp: endTimestamp ?? self.endTimestamp,
@@ -153,53 +173,169 @@ public struct Workout: Identifiable, Sample {
             sourceRevision: sourceRevision ?? self.sourceRevision,
             duration: duration ?? self.duration,
             workoutEvents: workoutEvents ?? self.workoutEvents,
-            harmonized: harmonized ?? self.harmonized
+            harmonized: harmonized ?? self.harmonized,
+            statistics: statistics ?? self.statistics,
+            activities: activities ?? self.activities
         )
     }
 }
 // MARK: - Original
 extension Workout: Original {
     func asOriginal() throws -> HKWorkout {
-        guard let activityType = HKWorkoutActivityType(rawValue: UInt(harmonized.value)) else {
+        try startTimestamp.checkInterval(to: endTimestamp)
+        guard let activityType = HKWorkoutActivityType(knownRawValue: harmonized.value) else {
             throw HealthKitError.invalidType(
                 "Workout type: \(harmonized.value) could not be formatted"
             )
         }
-        guard #available(iOS 10.0, *) else {
-            throw HealthKitError.notAvailable(
-                "HKWorkout initializer is not available for the current iOS"
+        try checkTotals()
+        let workoutEvents = try workoutEvents.map { try $0.asOriginal() }
+        let totalEnergyBurned = try quantity(
+            harmonized.totalEnergyBurned,
+            unit: harmonized.totalEnergyBurnedUnit,
+            compatibleWith: .activeEnergyBurned
+        )
+        let totalDistance = try quantity(
+            harmonized.totalDistance,
+            unit: harmonized.totalDistanceUnit,
+            compatibleWith: .distanceWalkingRunning
+        )
+        if let totalFlightsClimbed = try quantity(
+            harmonized.totalFlightsClimbed,
+            unit: harmonized.totalFlightsClimbedUnit,
+            compatibleWith: .flightsClimbed
+        ) {
+            return HKWorkout(
+                activityType: activityType,
+                start: startTimestamp.asDate,
+                end: endTimestamp.asDate,
+                workoutEvents: workoutEvents,
+                totalEnergyBurned: totalEnergyBurned,
+                totalDistance: totalDistance,
+                totalFlightsClimbed: totalFlightsClimbed,
+                device: device?.asOriginal(),
+                metadata: try harmonized.metadata?.asOriginal()
             )
         }
         return HKWorkout(
             activityType: activityType,
             start: startTimestamp.asDate,
             end: endTimestamp.asDate,
-            workoutEvents: try workoutEvents.map { try $0.asOriginal() },
-            totalEnergyBurned: harmonized.totalEnergyBurned != nil
-                ? HKQuantity(
-                    unit: HKUnit.init(from: harmonized.totalEnergyBurnedUnit),
-                    doubleValue: harmonized.totalEnergyBurned!
-                )
-                : nil,
-            totalDistance: harmonized.totalDistance != nil
-                ? HKQuantity(
-                    unit: HKUnit.init(from: harmonized.totalDistanceUnit),
-                    doubleValue: harmonized.totalDistance!
-                )
-                : nil,
-            totalSwimmingStrokeCount: harmonized.totalSwimmingStrokeCount != nil
-                ? HKQuantity(
-                    unit: HKUnit.init(from: harmonized.totalSwimmingStrokeCountUnit),
-                    doubleValue: harmonized.totalSwimmingStrokeCount!
-                )
-                : nil,
+            workoutEvents: workoutEvents,
+            totalEnergyBurned: totalEnergyBurned,
+            totalDistance: totalDistance,
+            totalSwimmingStrokeCount: try quantity(
+                harmonized.totalSwimmingStrokeCount,
+                unit: harmonized.totalSwimmingStrokeCountUnit,
+                compatibleWith: .swimmingStrokeCount
+            ),
             device: device?.asOriginal(),
-            metadata: harmonized.metadata?.original
+            metadata: try harmonized.metadata?.asOriginal()
+        )
+    }
+
+    /// HKWorkout takes swimming strokes or flights climbed, not both; the builder takes both as samples
+    private func checkTotals() throws {
+        guard harmonized.totalSwimmingStrokeCount == nil || harmonized.totalFlightsClimbed == nil else {
+            throw HealthKitError.invalidValue(
+                "HKWorkout takes swimming strokes or flights climbed, not both; save it with saveWorkout"
+            )
+        }
+    }
+    /// The harmonized totals as samples spanning the workout, for **HKWorkoutBuilder**
+    func totalSamples() throws -> [HKQuantitySample] {
+        return try [
+            totalSample(
+                harmonized.totalEnergyBurned,
+                unit: harmonized.totalEnergyBurnedUnit,
+                of: .activeEnergyBurned
+            ),
+            totalSample(harmonized.totalDistance, unit: harmonized.totalDistanceUnit, of: distanceType),
+            totalSample(
+                harmonized.totalSwimmingStrokeCount,
+                unit: harmonized.totalSwimmingStrokeCountUnit,
+                of: .swimmingStrokeCount
+            ),
+            totalSample(
+                harmonized.totalFlightsClimbed,
+                unit: harmonized.totalFlightsClimbedUnit,
+                of: .flightsClimbed
+            )
+        ].compactMap { $0 }
+    }
+
+    private func totalSample(
+        _ value: Double?,
+        unit: String,
+        of identifier: HKQuantityTypeIdentifier
+    ) throws -> HKQuantitySample? {
+        return try quantity(value, unit: unit, compatibleWith: identifier).map {
+            HKQuantitySample(
+                type: HKQuantityType(identifier),
+                quantity: $0,
+                start: startTimestamp.asDate,
+                end: endTimestamp.asDate
+            )
+        }
+    }
+
+    /// The distance type a workout of this activity records
+    private var distanceType: HKQuantityTypeIdentifier {
+        if #available(iOS 18.0, watchOS 11.0, *), let distanceType = newerDistanceType {
+            return distanceType
+        }
+        switch HKWorkoutActivityType(knownRawValue: harmonized.value) {
+        case .cycling, .handCycling:
+            return .distanceCycling
+        case .swimming:
+            return .distanceSwimming
+        case .wheelchairWalkPace, .wheelchairRunPace:
+            return .distanceWheelchair
+        case .downhillSkiing, .snowboarding:
+            return .distanceDownhillSnowSports
+        default:
+            return .distanceWalkingRunning
+        }
+    }
+
+    /// Distance types added in iOS 18
+    @available(iOS 18.0, watchOS 11.0, *)
+    private var newerDistanceType: HKQuantityTypeIdentifier? {
+        switch HKWorkoutActivityType(knownRawValue: harmonized.value) {
+        case .crossCountrySkiing:
+            return .distanceCrossCountrySkiing
+        case .paddleSports:
+            return .distancePaddleSports
+        case .rowing:
+            return .distanceRowing
+        case .skatingSports:
+            return .distanceSkatingSports
+        default:
+            return nil
+        }
+    }
+
+    private func quantity(
+        _ value: Double?,
+        unit: String,
+        compatibleWith identifier: HKQuantityTypeIdentifier
+    ) throws -> HKQuantity? {
+        guard let value = value else {
+            return nil
+        }
+        return HKQuantity(
+            unit: try HKQuantityType(identifier).compatibleUnit(from: unit),
+            doubleValue: value
         )
     }
 }
 // MARK: - Payload
 extension Workout: Payload {
+    /**
+     Makes a **Workout** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(
         from dictionary: [String: Any]
     ) throws -> Workout {
@@ -215,7 +351,10 @@ extension Workout: Payload {
         }
         let device = dictionary["device"] as? [String: Any]
         let workoutEvents = dictionary["workoutEvents"] as? [[String: Any]]
+        let activities = dictionary["activities"] as? [[String: Any]]
+        let statistics = dictionary["statistics"] as? [Any]
         return Workout(
+            uuid: dictionary.payloadUUID,
             identifier: identifier,
             startTimestamp: Double(truncating: startTimestamp),
             endTimestamp: Double(truncating: endTimestamp),
@@ -229,35 +368,29 @@ extension Workout: Payload {
                     try WorkoutEvent.make(from: $0)
                 }
                 : [],
-            harmonized: try Harmonized.make(from: harmonized)
+            harmonized: try Harmonized.make(from: harmonized),
+            statistics: try statistics.map(Statistics.collect),
+            activities: try activities?.map(WorkoutActivity.make)
         )
     }
-    public static func collect(
-        results: [HKSample]
-    ) -> [Workout] {
-        var samples = [Workout]()
-        if let workouts = results as? [HKWorkout] {
-            for workout in workouts {
-                do {
-                    let sample = try Workout(
-                        workout: workout
-                    )
-                    samples.append(sample)
-                } catch {
-                    continue
-                }
-            }
+    static func collect(results: [HKSample]) throws -> [Workout] {
+        return try results.converted { (sample: HKWorkout) in
+            try Workout(workout: sample)
         }
-        return samples
     }
 }
 // MARK: - Payload
 extension Workout.Harmonized: Payload {
+    /**
+     Makes a **Workout.Harmonized** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(
         from dictionary: [String: Any]
     ) throws -> Workout.Harmonized {
         guard
-            let value = dictionary["value"] as? Int,
+            let value = dictionary.int("value"),
             let description = dictionary["description"] as? String,
             let totalEnergyBurnedUnit = dictionary["totalEnergyBurnedUnit"] as? String,
             let totalDistanceUnit = dictionary["totalDistanceUnit"] as? String,
@@ -290,7 +423,7 @@ extension Workout.Harmonized: Payload {
                 ? Double(truncating: totalFlightsClimbed!)
                 : nil,
             totalFlightsClimbedUnit: totalFlightsClimbedUnit,
-            metadata: metadata?.asMetadata
+            metadata: try metadata.map(Metadata.make)
         )
     }
 }

@@ -7,7 +7,9 @@
 
 import HealthKit
 
+/// **SourceRevision** the version of the source that saved a sample
 public struct SourceRevision: Codable {
+    /// **OperatingSystem** the operating system version of a source revision
     public struct OperatingSystem: Codable {
         public let majorVersion: Int
         public let minorVersion: Int
@@ -27,6 +29,7 @@ public struct SourceRevision: Codable {
             self.patchVersion = version.patchVersion
         }
 
+        /// Creates the **OperatingSystem** from its fields
         public init(
             majorVersion: Int,
             minorVersion: Int,
@@ -37,6 +40,7 @@ public struct SourceRevision: Codable {
             self.patchVersion = patchVersion
         }
 
+        /// A copy with the given fields replaced; nil keeps the current value
         public func copyWith(
             majorVersion: Int? = nil,
             minorVersion: Int? = nil,
@@ -59,23 +63,14 @@ public struct SourceRevision: Codable {
     init(sourceRevision: HKSourceRevision) {
         self.source = Source(source: sourceRevision.source)
         self.version = sourceRevision.version
-        if #available(iOS 11.0, *) {
-            self.productType = sourceRevision.productType
-            self.systemVersion = sourceRevision.systemVersion
-            self.operatingSystem = OperatingSystem(
-                version: sourceRevision.operatingSystemVersion
-            )
-        } else {
-            self.productType = nil
-            self.systemVersion = "10.0.0"
-            self.operatingSystem = OperatingSystem(
-                majorVersion: 10,
-                minorVersion: 0,
-                patchVersion: 0
-            )
-        }
+        self.productType = sourceRevision.productType
+        self.systemVersion = sourceRevision.systemVersion
+        self.operatingSystem = OperatingSystem(
+            version: sourceRevision.operatingSystemVersion
+        )
     }
 
+    /// Creates the **SourceRevision** from its fields
     public init(
         source: Source,
         version: String?,
@@ -90,6 +85,7 @@ public struct SourceRevision: Codable {
         self.operatingSystem = operatingSystem
     }
 
+    /// A copy with the given fields replaced; nil keeps the current value
     public func copyWith(
         source: Source? = nil,
         version: String? = nil,
@@ -109,29 +105,28 @@ public struct SourceRevision: Codable {
 // MARK: - Original
 extension SourceRevision: Original {
     func asOriginal() throws -> HKSourceRevision {
-        if #available(iOS 11.0, *) {
-            return HKSourceRevision(
-                source: try source.asOriginal(),
-                version: version,
-                productType: productType,
-                operatingSystemVersion: operatingSystem.original
-            )
-        } else {
-            throw HealthKitError.notAvailable(
-                "HKSourceRevision is not available for the current iOS"
-            )
-        }
+        return HKSourceRevision(
+            source: try source.asOriginal(),
+            version: version,
+            productType: productType,
+            operatingSystemVersion: operatingSystem.original
+        )
     }
 }
 // MARK: - Payload
 extension SourceRevision.OperatingSystem: Payload {
+    /**
+     Makes a **SourceRevision.OperatingSystem** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(
         from dictionary: [String: Any]
     ) throws -> SourceRevision.OperatingSystem {
         guard
-            let majorVersion = dictionary["majorVersion"] as? Int,
-            let minorVersion = dictionary["minorVersion"] as? Int,
-            let patchVersion = dictionary["patchVersion"] as? Int
+            let majorVersion = dictionary.int("majorVersion"),
+            let minorVersion = dictionary.int("minorVersion"),
+            let patchVersion = dictionary.int("patchVersion")
         else {
             throw HealthKitError.invalidValue("Invalid dictionary: \(dictionary)")
         }
@@ -144,6 +139,11 @@ extension SourceRevision.OperatingSystem: Payload {
 }
 // MARK: - Payload
 extension SourceRevision: Payload {
+    /**
+     Makes a **SourceRevision** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(
         from dictionary: [String: Any]
     ) throws -> SourceRevision {

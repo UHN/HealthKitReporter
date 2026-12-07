@@ -11,362 +11,345 @@ import HealthKit
  All HealthKit category types
  */
 public enum CategoryType: Int, CaseIterable, SampleType {
+    case sleepAnalysis
+    case appleStandHour
+    case cervicalMucusQuality
+    case ovulationTestResult
+    case menstrualFlow
+    case intermenstrualBleeding
+    case sexualActivity
+    case mindfulSession
+    case highHeartRateEvent
+    case lowHeartRateEvent
+    case irregularHeartRhythmEvent
+    case toothbrushingEvent
+    case pregnancy
+    case lactation
+    case contraceptive
+    case audioExposureEvent
+    case environmentalAudioExposureEvent
+    case headphoneAudioExposureEvent
+    case handwashingEvent
+    case lowCardioFitnessEvent
     case abdominalCramps
     case acne
-    case appleStandHour
-    case appleWalkingSteadinessEvent
     case appetiteChanges
-    case audioExposureEvent
-    case bleedingAfterPregnancy
-    case bleedingDuringPregnancy
     case bladderIncontinence
     case bloating
     case breastPain
-    case cervicalMucusQuality
     case chestTightnessOrPain
     case chills
     case constipation
-    case contraceptive
     case coughing
     case diarrhea
     case dizziness
     case drySkin
-    case environmentalAudioExposureEvent
     case fainting
     case fatigue
     case fever
     case generalizedBodyAche
     case hairLoss
-    case handwashingEvent
     case headache
-    case headphoneAudioExposureEvent
     case heartburn
-    case highHeartRateEvent
     case hotFlashes
-    case hypertensionEvent
-    case infrequentMenstrualCycles
-    case irregularHeartRhythmEvent
-    case irregularMenstrualCycles
-    case intermenstrualBleeding
-    case lactation
     case lossOfSmell
     case lossOfTaste
-    case lowCardioFitnessEvent
-    case lowHeartRateEvent
     case lowerBackPain
     case memoryLapse
-    case menstrualFlow
-    case mindfulSession
     case moodChanges
     case nausea
     case nightSweats
-    case ovulationTestResult
     case pelvicPain
-    case persistentIntermenstrualBleeding
-    case pregnancy
-    case pregnancyTestResult
-    case progesteroneTestResult
-    case prolongedMenstrualPeriods
     case rapidPoundingOrFlutteringHeartbeat
     case runnyNose
-    case sexualActivity
     case shortnessOfBreath
     case sinusCongestion
     case skippedHeartbeat
-    case sleepAnalysis
-    case sleepApneaEvent
     case sleepChanges
     case soreThroat
-    case toothbrushingEvent
     case vaginalDryness
     case vomiting
     case wheezing
+    case pregnancyTestResult
+    case progesteroneTestResult
+    case persistentIntermenstrualBleeding
+    case prolongedMenstrualPeriods
+    case irregularMenstrualCycles
+    case infrequentMenstrualCycles
+    case appleWalkingSteadinessEvent
+    case bleedingAfterPregnancy
+    case bleedingDuringPregnancy
+    case sleepApneaEvent
+    case hypertensionEvent
 
+    /// The HealthKit identifier of the type; nil when the type is not available on the running OS
     public var identifier: String? {
         return original?.identifier
     }
 
-    public var original: HKObjectType? {
+    var original: HKObjectType? {
         switch self {
-        case .abdominalCramps:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .abdominalCramps)
-            }
-        case .acne:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .acne)
-            }
+        case .sleepAnalysis:
+            return HKObjectType.categoryType(forIdentifier: .sleepAnalysis)
         case .appleStandHour:
-            if #available(iOS 9.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .appleStandHour)
+            return HKObjectType.categoryType(forIdentifier: .appleStandHour)
+        case .sexualActivity:
+            return HKObjectType.categoryType(forIdentifier: .sexualActivity)
+        case .intermenstrualBleeding:
+            return HKObjectType.categoryType(forIdentifier: .intermenstrualBleeding)
+        case .menstrualFlow:
+            return HKObjectType.categoryType(forIdentifier: .menstrualFlow)
+        case .ovulationTestResult:
+            return HKObjectType.categoryType(forIdentifier: .ovulationTestResult)
+        case .cervicalMucusQuality:
+            return HKObjectType.categoryType(forIdentifier: .cervicalMucusQuality)
+        case .audioExposureEvent:
+            return HKObjectType.categoryType(forIdentifier: .environmentalAudioExposureEvent)
+        case .mindfulSession:
+            return HKObjectType.categoryType(forIdentifier: .mindfulSession)
+        case .highHeartRateEvent:
+            return HKObjectType.categoryType(forIdentifier: .highHeartRateEvent)
+        case .lowHeartRateEvent:
+            return HKObjectType.categoryType(forIdentifier: .lowHeartRateEvent)
+        case .irregularHeartRhythmEvent:
+            return HKObjectType.categoryType(forIdentifier: .irregularHeartRhythmEvent)
+        case .toothbrushingEvent:
+            return HKObjectType.categoryType(forIdentifier: .toothbrushingEvent)
+        case .pregnancy:
+            return HKObjectType.categoryType(forIdentifier: .pregnancy)
+        case .lactation:
+            return HKObjectType.categoryType(forIdentifier: .lactation)
+        case .contraceptive:
+            return HKObjectType.categoryType(forIdentifier: .contraceptive)
+        case .environmentalAudioExposureEvent:
+            return HKObjectType.categoryType(forIdentifier: .environmentalAudioExposureEvent)
+        case .headphoneAudioExposureEvent:
+            return HKObjectType.categoryType(forIdentifier: .headphoneAudioExposureEvent)
+        case .handwashingEvent:
+            return HKObjectType.categoryType(forIdentifier: .handwashingEvent)
+        case .lowCardioFitnessEvent:
+            return HKObjectType.categoryType(forIdentifier: .lowCardioFitnessEvent)
+        case .abdominalCramps:
+            return HKObjectType.categoryType(forIdentifier: .abdominalCramps)
+        case .acne:
+            return HKObjectType.categoryType(forIdentifier: .acne)
+        case .appetiteChanges:
+            return HKObjectType.categoryType(forIdentifier: .appetiteChanges)
+        case .bladderIncontinence:
+            return HKObjectType.categoryType(forIdentifier: .bladderIncontinence)
+        case .bloating:
+            return HKObjectType.categoryType(forIdentifier: .bloating)
+        case .breastPain:
+            return HKObjectType.categoryType(forIdentifier: .breastPain)
+        case .chestTightnessOrPain:
+            return HKObjectType.categoryType(forIdentifier: .chestTightnessOrPain)
+        case .chills:
+            return HKObjectType.categoryType(forIdentifier: .chills)
+        case .constipation:
+            return HKObjectType.categoryType(forIdentifier: .constipation)
+        case .coughing:
+            return HKObjectType.categoryType(forIdentifier: .coughing)
+        case .diarrhea:
+            return HKObjectType.categoryType(forIdentifier: .diarrhea)
+        case .dizziness:
+            return HKObjectType.categoryType(forIdentifier: .dizziness)
+        case .drySkin:
+            return HKObjectType.categoryType(forIdentifier: .drySkin)
+        case .fainting:
+            return HKObjectType.categoryType(forIdentifier: .fainting)
+        case .fatigue:
+            return HKObjectType.categoryType(forIdentifier: .fatigue)
+        case .fever:
+            return HKObjectType.categoryType(forIdentifier: .fever)
+        case .generalizedBodyAche:
+            return HKObjectType.categoryType(forIdentifier: .generalizedBodyAche)
+        case .hairLoss:
+            return HKObjectType.categoryType(forIdentifier: .hairLoss)
+        case .headache:
+            return HKObjectType.categoryType(forIdentifier: .headache)
+        case .heartburn:
+            return HKObjectType.categoryType(forIdentifier: .heartburn)
+        case .hotFlashes:
+            return HKObjectType.categoryType(forIdentifier: .hotFlashes)
+        case .lossOfSmell:
+            return HKObjectType.categoryType(forIdentifier: .lossOfSmell)
+        case .lossOfTaste:
+            return HKObjectType.categoryType(forIdentifier: .lossOfTaste)
+        case .lowerBackPain:
+            return HKObjectType.categoryType(forIdentifier: .lowerBackPain)
+        case .memoryLapse:
+            return HKObjectType.categoryType(forIdentifier: .memoryLapse)
+        case .moodChanges:
+            return HKObjectType.categoryType(forIdentifier: .moodChanges)
+        case .nausea:
+            return HKObjectType.categoryType(forIdentifier: .nausea)
+        case .nightSweats:
+            return HKObjectType.categoryType(forIdentifier: .nightSweats)
+        case .pelvicPain:
+            return HKObjectType.categoryType(forIdentifier: .pelvicPain)
+        case .rapidPoundingOrFlutteringHeartbeat:
+            return HKObjectType.categoryType(forIdentifier: .rapidPoundingOrFlutteringHeartbeat)
+        case .runnyNose:
+            return HKObjectType.categoryType(forIdentifier: .runnyNose)
+        case .shortnessOfBreath:
+            return HKObjectType.categoryType(forIdentifier: .shortnessOfBreath)
+        case .sinusCongestion:
+            return HKObjectType.categoryType(forIdentifier: .sinusCongestion)
+        case .skippedHeartbeat:
+            return HKObjectType.categoryType(forIdentifier: .skippedHeartbeat)
+        case .sleepChanges:
+            return HKObjectType.categoryType(forIdentifier: .sleepChanges)
+        case .soreThroat:
+            return HKObjectType.categoryType(forIdentifier: .soreThroat)
+        case .vaginalDryness:
+            return HKObjectType.categoryType(forIdentifier: .vaginalDryness)
+        case .vomiting:
+            return HKObjectType.categoryType(forIdentifier: .vomiting)
+        case .wheezing:
+            return HKObjectType.categoryType(forIdentifier: .wheezing)
+        case .pregnancyTestResult:
+            return HKObjectType.categoryType(forIdentifier: .pregnancyTestResult)
+        case .progesteroneTestResult:
+            return HKObjectType.categoryType(forIdentifier: .progesteroneTestResult)
+        case .persistentIntermenstrualBleeding:
+            if #available(iOS 16.0, watchOS 9.0, *) {
+                return HKObjectType.categoryType(forIdentifier: .persistentIntermenstrualBleeding)
+            }
+        case .prolongedMenstrualPeriods:
+            if #available(iOS 16.0, watchOS 9.0, *) {
+                return HKObjectType.categoryType(forIdentifier: .prolongedMenstrualPeriods)
+            }
+        case .irregularMenstrualCycles:
+            if #available(iOS 16.0, watchOS 9.0, *) {
+                return HKObjectType.categoryType(forIdentifier: .irregularMenstrualCycles)
+            }
+        case .infrequentMenstrualCycles:
+            if #available(iOS 16.0, watchOS 9.0, *) {
+                return HKObjectType.categoryType(forIdentifier: .infrequentMenstrualCycles)
             }
         case .appleWalkingSteadinessEvent:
-            if #available(iOS 15.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .appleWalkingSteadinessEvent)
-            }
-        case .appetiteChanges:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .appetiteChanges)
-            }
-        case .audioExposureEvent:
-            if #available(iOS 13.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .audioExposureEvent)
-            }
+            return HKObjectType.categoryType(forIdentifier: .appleWalkingSteadinessEvent)
         case .bleedingAfterPregnancy:
-            if #available(iOS 18.0, *) {
+            if #available(iOS 18.0, watchOS 11.0, *) {
                 return HKObjectType.categoryType(forIdentifier: .bleedingAfterPregnancy)
             }
         case .bleedingDuringPregnancy:
-            if #available(iOS 18.0, *) {
+            if #available(iOS 18.0, watchOS 11.0, *) {
                 return HKObjectType.categoryType(forIdentifier: .bleedingDuringPregnancy)
             }
-        case .bladderIncontinence:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .bladderIncontinence)
-            }
-        case .bloating:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .bloating)
-            }
-        case .breastPain:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .breastPain)
-            }
-        case .cervicalMucusQuality:
-            if #available(iOS 9.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .cervicalMucusQuality)
-            }
-        case .chestTightnessOrPain:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .chestTightnessOrPain)
-            }
-        case .chills:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .chills)
-            }
-        case .constipation:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .constipation)
-            }
-        case .contraceptive:
-            if #available(iOS 14.3, *) {
-                return HKObjectType.categoryType(forIdentifier: .contraceptive)
-            }
-        case .coughing:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .coughing)
-            }
-        case .diarrhea:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .diarrhea)
-            }
-        case .dizziness:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .dizziness)
-            }
-        case .drySkin:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .drySkin)
-            }
-        case .environmentalAudioExposureEvent:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .environmentalAudioExposureEvent)
-            }
-        case .fainting:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .fainting)
-            }
-        case .fatigue:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .fatigue)
-            }
-        case .fever:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .fever)
-            }
-        case .generalizedBodyAche:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .generalizedBodyAche)
-            }
-        case .hairLoss:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .hairLoss)
-            }
-        case .handwashingEvent:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .handwashingEvent)
-            }
-        case .headache:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .headache)
-            }
-        case .headphoneAudioExposureEvent:
-            if #available(iOS 14.2, *) {
-                return HKObjectType.categoryType(forIdentifier: .headphoneAudioExposureEvent)
-            }
-        case .heartburn:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .heartburn)
-            }
-        case .highHeartRateEvent:
-            if #available(iOS 12.2, *) {
-                return HKObjectType.categoryType(forIdentifier: .highHeartRateEvent)
-            }
-        case .hotFlashes:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .hotFlashes)
-            }
-        case .hypertensionEvent:
-            if #available(iOS 26.2, *) {
-                return HKObjectType.categoryType(forIdentifier: .hypertensionEvent)
-            }
-        case .infrequentMenstrualCycles:
-            if #available(iOS 16.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .infrequentMenstrualCycles)
-            }
-        case .irregularHeartRhythmEvent:
-            if #available(iOS 12.2, *) {
-                return HKObjectType.categoryType(forIdentifier: .irregularHeartRhythmEvent)
-            }
-        case .irregularMenstrualCycles:
-            if #available(iOS 16.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .irregularMenstrualCycles)
-            }
-        case .intermenstrualBleeding:
-            if #available(iOS 9.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .intermenstrualBleeding)
-            }
-        case .lactation:
-            if #available(iOS 14.3, *) {
-                return HKObjectType.categoryType(forIdentifier: .lactation)
-            }
-        case .lossOfSmell:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .lossOfSmell)
-            }
-        case .lossOfTaste:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .lossOfTaste)
-            }
-        case .lowCardioFitnessEvent:
-            if #available(iOS 14.3, *) {
-                return HKObjectType.categoryType(forIdentifier: .lowCardioFitnessEvent)
-            }
-        case .lowHeartRateEvent:
-            if #available(iOS 12.2, *) {
-                return HKObjectType.categoryType(forIdentifier: .lowHeartRateEvent)
-            }
-        case .lowerBackPain:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .lowerBackPain)
-            }
-        case .memoryLapse:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .memoryLapse)
-            }
-        case .menstrualFlow:
-            if #available(iOS 9.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .menstrualFlow)
-            }
-        case .mindfulSession:
-            if #available(iOS 10.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .mindfulSession)
-            }
-        case .moodChanges:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .moodChanges)
-            }
-        case .nausea:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .nausea)
-            }
-        case .nightSweats:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .nightSweats)
-            }
-        case .ovulationTestResult:
-            if #available(iOS 9.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .ovulationTestResult)
-            }
-        case .pelvicPain:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .pelvicPain)
-            }
-        case .persistentIntermenstrualBleeding:
-            if #available(iOS 16.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .persistentIntermenstrualBleeding)
-            }
-        case .pregnancy:
-            if #available(iOS 14.3, *) {
-                return HKObjectType.categoryType(forIdentifier: .pregnancy)
-            }
-        case .pregnancyTestResult:
-            if #available(iOS 15.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .pregnancyTestResult)
-            }
-        case .progesteroneTestResult:
-            if #available(iOS 15.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .progesteroneTestResult)
-            }
-        case .prolongedMenstrualPeriods:
-            if #available(iOS 16.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .prolongedMenstrualPeriods)
-            }
-        case .rapidPoundingOrFlutteringHeartbeat:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .rapidPoundingOrFlutteringHeartbeat)
-            }
-        case .runnyNose:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .runnyNose)
-            }
-        case .sexualActivity:
-            if #available(iOS 9.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .sexualActivity)
-            }
-        case .shortnessOfBreath:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .shortnessOfBreath)
-            }
-        case .sinusCongestion:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .sinusCongestion)
-            }
-        case .skippedHeartbeat:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .skippedHeartbeat)
-            }
-        case .sleepAnalysis:
-            return HKObjectType.categoryType(forIdentifier: .sleepAnalysis)
         case .sleepApneaEvent:
-            if #available(iOS 18.0, *) {
+            if #available(iOS 18.0, watchOS 11.0, *) {
                 return HKObjectType.categoryType(forIdentifier: .sleepApneaEvent)
             }
-        case .sleepChanges:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .sleepChanges)
-            }
-        case .soreThroat:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .soreThroat)
-            }
-        case .toothbrushingEvent:
-            if #available(iOS 13.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .toothbrushingEvent)
-            }
-        case .vaginalDryness:
-            if #available(iOS 14.0, *) {
-                return HKObjectType.categoryType(forIdentifier: .vaginalDryness)
-            }
-        case .vomiting:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .vomiting)
-            }
-        case .wheezing:
-            if #available(iOS 13.6, *) {
-                return HKObjectType.categoryType(forIdentifier: .wheezing)
+        case .hypertensionEvent:
+            if #available(iOS 26.2, watchOS 26.2, *) {
+                return HKObjectType.categoryType(forIdentifier: .hypertensionEvent)
             }
         }
         return nil
     }
 }
+// MARK: - HealthKitObjectTypeConvertible
+extension CategoryType: HealthKitObjectTypeConvertible {}
+// MARK: - Values
+// swiftlint:disable function_body_length
+extension CategoryType {
+    /// The HealthKit value enum case for a sample value; its detail is "Unknown" for values HealthKit lacks
+    func describedValue(_ value: Int) throws -> CategoryValueDescribable? {
+        switch self {
+        case .sleepAnalysis:
+            return HKCategoryValueSleepAnalysis(rawValue: value)
+        case .intermenstrualBleeding,
+             .mindfulSession,
+             .highHeartRateEvent,
+             .lowHeartRateEvent,
+             .irregularHeartRhythmEvent,
+             .toothbrushingEvent,
+             .pregnancy,
+             .lactation,
+             .sexualActivity,
+             .handwashingEvent,
+             .persistentIntermenstrualBleeding,
+             .prolongedMenstrualPeriods,
+             .irregularMenstrualCycles,
+             .infrequentMenstrualCycles,
+             .sleepApneaEvent,
+             .hypertensionEvent:
+            return HKCategoryValue(rawValue: value)
+        case .menstrualFlow:
+            return HKCategoryValueMenstrualFlow(rawValue: value)
+        case .ovulationTestResult:
+            return HKCategoryValueOvulationTestResult(rawValue: value)
+        case .cervicalMucusQuality:
+            return HKCategoryValueCervicalMucusQuality(rawValue: value)
+        case .appleStandHour:
+            return HKCategoryValueAppleStandHour(rawValue: value)
+        case .contraceptive:
+            return HKCategoryValueContraceptive(rawValue: value)
+        case .audioExposureEvent,
+             .environmentalAudioExposureEvent:
+            return HKCategoryValueEnvironmentalAudioExposureEvent(rawValue: value)
+        case .headphoneAudioExposureEvent:
+            return HKCategoryValueHeadphoneAudioExposureEvent(rawValue: value)
+        case .lowCardioFitnessEvent:
+            return HKCategoryValueLowCardioFitnessEvent(rawValue: value)
+        case .appetiteChanges:
+            return HKCategoryValueAppetiteChanges(rawValue: value)
+        case .abdominalCramps,
+             .acne,
+             .bladderIncontinence,
+             .bloating,
+             .breastPain,
+             .chestTightnessOrPain,
+             .chills,
+             .constipation,
+             .coughing,
+             .diarrhea,
+             .dizziness,
+             .drySkin,
+             .fainting,
+             .fatigue,
+             .fever,
+             .generalizedBodyAche,
+             .hairLoss,
+             .headache,
+             .heartburn,
+             .hotFlashes,
+             .lossOfSmell,
+             .lossOfTaste,
+             .lowerBackPain,
+             .memoryLapse,
+             .nausea,
+             .nightSweats,
+             .pelvicPain,
+             .rapidPoundingOrFlutteringHeartbeat,
+             .runnyNose,
+             .shortnessOfBreath,
+             .sinusCongestion,
+             .skippedHeartbeat,
+             .soreThroat,
+             .vaginalDryness,
+             .vomiting,
+             .wheezing:
+            return HKCategoryValueSeverity(rawValue: value)
+        case .moodChanges,
+             .sleepChanges:
+            return HKCategoryValuePresence(rawValue: value)
+        case .pregnancyTestResult:
+            return HKCategoryValuePregnancyTestResult(rawValue: value)
+        case .progesteroneTestResult:
+            return HKCategoryValueProgesteroneTestResult(rawValue: value)
+        case .appleWalkingSteadinessEvent:
+            return HKCategoryValueAppleWalkingSteadinessEvent(rawValue: value)
+        case .bleedingAfterPregnancy,
+             .bleedingDuringPregnancy:
+            guard #available(iOS 18.0, watchOS 11.0, *) else {
+                throw HealthKitError.notAvailable(
+                    "\(self) is not available for the current iOS"
+                )
+            }
+            return HKCategoryValueVaginalBleeding(rawValue: value)
+        }
+    }
+}
+// swiftlint:enable function_body_length

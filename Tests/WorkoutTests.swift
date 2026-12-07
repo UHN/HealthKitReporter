@@ -1,11 +1,12 @@
 //
 //  WorkoutTests.swift
-//
+//  HealthKitReporter
 //
 //  Created by Kachalov, Victor on 03.09.21.
 //
 
 import XCTest
+import HealthKit
 import HealthKitReporter
 
 class WorkoutTests: XCTestCase {
@@ -205,5 +206,181 @@ class WorkoutTests: XCTestCase {
         XCTAssertEqual(sut.harmonized.totalFlightsClimbed, 1)
         XCTAssertEqual(sut.harmonized.totalFlightsClimbedUnit, "count")
         XCTAssertEqual(sut.harmonized.metadata, ["harmonized": "value"])
+    }
+}
+// MARK: - Payload
+extension WorkoutTests {
+    private var harmonizedDictionary: [String: Any] {
+        return [
+            "value": 37,
+            "description": "Running",
+            "totalEnergyBurned": 250.5,
+            "totalEnergyBurnedUnit": "kcal",
+            "totalDistance": 5000,
+            "totalDistanceUnit": "m",
+            "totalSwimmingStrokeCount": 0,
+            "totalSwimmingStrokeCountUnit": "count",
+            "totalFlightsClimbed": 3,
+            "totalFlightsClimbedUnit": "count",
+            "metadata": [
+                "HKWasUserEntered": "1"
+            ]
+        ]
+    }
+    private var dictionary: [String: Any] {
+        return [
+            "identifier": "HKWorkoutTypeIdentifier",
+            "startTimestamp": startTimestamp,
+            "endTimestamp": endTimestamp,
+            "duration": 60,
+            "device": deviceDictionary,
+            "sourceRevision": sourceRevisionDictionary,
+            "workoutEvents": [
+                [
+                    "startTimestamp": startTimestamp,
+                    "endTimestamp": endTimestamp,
+                    "duration": 60,
+                    "harmonized": [
+                        "value": 1,
+                        "description": "Pause"
+                    ]
+                ]
+            ],
+            "harmonized": harmonizedDictionary
+        ]
+    }
+    func testCreateFromDictionaryWithStatistics() throws {
+        var withStatistics = dictionary
+        withStatistics["statistics"] = [
+            [
+                "identifier": "HKQuantityTypeIdentifierHeartRate",
+                "startTimestamp": startTimestamp,
+                "endTimestamp": endTimestamp,
+                "harmonized": ["average": 120, "unit": "count/min"],
+                "sources": []
+            ]
+        ]
+        let sut = try Workout.make(from: withStatistics)
+        let statistics = try XCTUnwrap(sut.statistics?.first)
+        XCTAssertEqual(statistics.identifier, "HKQuantityTypeIdentifierHeartRate")
+        XCTAssertEqual(try XCTUnwrap(statistics.harmonized.average), 120, accuracy: 0.001)
+        XCTAssertEqual(statistics.harmonized.unit, "count/min")
+        XCTAssertNil(try Workout.make(from: dictionary).statistics)
+    }
+    func testCollectRejectsNonDictionaryElements() throws {
+        XCTAssertEqual(try Workout.collect(from: [dictionary, dictionary]).count, 2)
+        assertInvalidValue(try Workout.collect(from: [dictionary, "invalid", dictionary]))
+    }
+    func testCreateFromInvalidDictionary() throws {
+        assertEachKeyIsRequired(
+            ["identifier", "startTimestamp", "endTimestamp", "duration", "sourceRevision", "harmonized"],
+            in: dictionary,
+            make: Workout.make
+        )
+        assertEachKeyIsRequired(
+            [
+                "value",
+                "description",
+                "totalEnergyBurnedUnit",
+                "totalDistanceUnit",
+                "totalSwimmingStrokeCountUnit",
+                "totalFlightsClimbedUnit"
+            ],
+            in: harmonizedDictionary,
+            make: Workout.Harmonized.make
+        )
+    }
+    func testCreateFromDictionaryWithoutOptionalFields() throws {
+        var harmonized = harmonizedDictionary
+        let optionalKeys = [
+            "totalEnergyBurned",
+            "totalDistance",
+            "totalSwimmingStrokeCount",
+            "totalFlightsClimbed",
+            "metadata"
+        ]
+        for key in optionalKeys {
+            harmonized.removeValue(forKey: key)
+        }
+        var dictionary = dictionary
+        dictionary.removeValue(forKey: "device")
+        dictionary.removeValue(forKey: "workoutEvents")
+        dictionary["harmonized"] = harmonized
+        let sut = try Workout.make(from: dictionary)
+        XCTAssertNil(sut.device)
+        XCTAssertTrue(sut.workoutEvents.isEmpty)
+        XCTAssertNil(sut.harmonized.totalEnergyBurned)
+        XCTAssertNil(sut.harmonized.totalDistance)
+        XCTAssertNil(sut.harmonized.totalSwimmingStrokeCount)
+        XCTAssertNil(sut.harmonized.totalFlightsClimbed)
+        XCTAssertNil(sut.harmonized.metadata)
+    }
+    func testCreateFromDictionaryWithInvalidWorkoutEventThrows() throws {
+        var dictionary = dictionary
+        dictionary["workoutEvents"] = [["duration": 60]]
+        assertInvalidValue(try Workout.make(from: dictionary))
+    }
+    func testCopyWithNoArgumentsKeepsAllFields() throws {
+        let sut = try Workout.make(from: dictionary)
+        XCTAssertEqual(try json(sut.copyWith()), try json(sut))
+        XCTAssertEqual(try json(sut.harmonized.copyWith()), try json(sut.harmonized))
+    }
+    func testCopyWithChangesOnlyGivenField() throws {
+        let sut = try Workout.make(from: dictionary)
+        let copy = sut.copyWith(duration: 120)
+        XCTAssertEqual(copy.duration, 120, accuracy: 0.001)
+        XCTAssertEqual(
+            try json(copy, excluding: ["duration"]),
+            try json(sut, excluding: ["duration"])
+        )
+        let harmonized = sut.harmonized.copyWith(totalDistance: 10)
+        XCTAssertEqual(try XCTUnwrap(harmonized.totalDistance), 10, accuracy: 0.001)
+        XCTAssertEqual(
+            try json(harmonized, excluding: ["totalDistance"]),
+            try json(sut.harmonized, excluding: ["totalDistance"])
+        )
+    }
+}
+// MARK: - Factory
+extension WorkoutTests {
+
+    private func makeWorkout() -> HKWorkout {
+        return HKWorkout(
+            activityType: .running,
+            start: startDate,
+            end: endDate,
+            workoutEvents: [
+                HKWorkoutEvent(
+                    type: .marker,
+                    dateInterval: DateInterval(start: startDate, duration: 0),
+                    metadata: ["you": "saved it"]
+                )
+            ],
+            totalEnergyBurned: HKQuantity(unit: .kilocalorie(), doubleValue: 250),
+            totalDistance: HKQuantity(unit: .meter(), doubleValue: 5000),
+            totalFlightsClimbed: HKQuantity(unit: .count(), doubleValue: 3),
+            device: HKDevice(
+                name: "Guy's iPhone",
+                manufacturer: "Guy",
+                model: "6.1.1",
+                hardwareVersion: "some_0",
+                firmwareVersion: "some_1",
+                softwareVersion: "some_2",
+                localIdentifier: "some_3",
+                udiDeviceIdentifier: "some_4"
+            ),
+            metadata: ["you": "saved it"]
+        )
+    }
+}
+
+// MARK: - Identity
+extension WorkoutTests {
+    func testCreateFromDictionaryKeepsUUID() throws {
+        try assertMakeKeepsUUID(from: dictionary, make: Workout.make)
+    }
+    func testCopyWithKeepsUUID() throws {
+        let sut = try Workout.make(from: dictionary)
+        XCTAssertEqual(sut.copyWith(startTimestamp: 1).uuid, sut.uuid)
     }
 }

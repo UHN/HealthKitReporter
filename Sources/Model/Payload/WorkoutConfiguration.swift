@@ -7,18 +7,31 @@
 
 import HealthKit
 
-@available(iOS 10.0, *)
+/// **WorkoutConfiguration** the activity, location and lap length a watch workout starts with
 public struct WorkoutConfiguration: Codable {
+    /// The value part of **WorkoutConfiguration**
     public struct Harmonized: Codable {
         public let value: Double
         public let unit: String
 
+        /// Creates the **Harmonized** from its fields
         public init(
             value: Double,
             unit: String
         ) {
             self.value = value
             self.unit = unit
+        }
+
+        /// A copy with the given fields replaced; nil keeps the current value
+        public func copyWith(
+            value: Double? = nil,
+            unit: String? = nil
+        ) -> Harmonized {
+            return Harmonized(
+                value: value ?? self.value,
+                unit: unit ?? self.unit
+            )
         }
     }
 
@@ -27,13 +40,71 @@ public struct WorkoutConfiguration: Codable {
     public let swimmingValue: Int
     public let harmonized: Harmonized
 
+    /// Creates the **WorkoutConfiguration** from its fields
+    public init(
+        activityValue: Int,
+        locationValue: Int,
+        swimmingValue: Int,
+        harmonized: Harmonized
+    ) {
+        self.activityValue = activityValue
+        self.locationValue = locationValue
+        self.swimmingValue = swimmingValue
+        self.harmonized = harmonized
+    }
+
+    /// A copy with the given fields replaced; nil keeps the current value
+    public func copyWith(
+        activityValue: Int? = nil,
+        locationValue: Int? = nil,
+        swimmingValue: Int? = nil,
+        harmonized: Harmonized? = nil
+    ) -> WorkoutConfiguration {
+        return WorkoutConfiguration(
+            activityValue: activityValue ?? self.activityValue,
+            locationValue: locationValue ?? self.locationValue,
+            swimmingValue: swimmingValue ?? self.swimmingValue,
+            harmonized: harmonized ?? self.harmonized
+        )
+    }
+
+    init(workoutConfiguration: HKWorkoutConfiguration) throws {
+        self.activityValue = Int(workoutConfiguration.activityType.rawValue)
+        self.locationValue = workoutConfiguration.locationType.rawValue
+        self.swimmingValue = workoutConfiguration.swimmingLocationType.rawValue
+        self.harmonized = try workoutConfiguration.harmonize()
+    }
+}
+// MARK: - Original
+extension WorkoutConfiguration: Original {
+    func asOriginal() throws -> HKWorkoutConfiguration {
+        guard let activityType = HKWorkoutActivityType(knownRawValue: activityValue) else {
+            throw HealthKitError.invalidType("Workout activity type: \(activityValue) could not be formatted")
+        }
+        let configuration = HKWorkoutConfiguration()
+        configuration.activityType = activityType
+        try configuration.setLocations(location: locationValue, swimmingLocation: swimmingValue)
+        configuration.lapLength = HKQuantity(
+            unit: try HKQuantityType(.distanceSwimming).compatibleUnit(from: harmonized.unit),
+            doubleValue: harmonized.value
+        )
+        return configuration
+    }
+}
+// MARK: - Payload
+extension WorkoutConfiguration: Payload {
+    /**
+     Makes a **WorkoutConfiguration** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(
         from dictionary: [String: Any]
     ) throws -> WorkoutConfiguration {
         guard
-            let activityValue = dictionary["activityValue"] as? Int,
-            let locationValue = dictionary["locationValue"] as? Int,
-            let swimmingValue = dictionary["swimmingValue"] as? Int,
+            let activityValue = dictionary.int("activityValue"),
+            let locationValue = dictionary.int("locationValue"),
+            let swimmingValue = dictionary.int("swimmingValue"),
             let harmonized = dictionary["harmonized"] as? [String: Any]
         else {
             throw HealthKitError.invalidValue(
@@ -47,50 +118,14 @@ public struct WorkoutConfiguration: Codable {
             harmonized: try Harmonized.make(from: harmonized)
         )
     }
-
-    public init(
-        activityValue: Int,
-        locationValue: Int,
-        swimmingValue: Int,
-        harmonized: Harmonized
-    ) {
-        self.activityValue = activityValue
-        self.locationValue = locationValue
-        self.swimmingValue = swimmingValue
-        self.harmonized = harmonized
-    }
-
-    init(workoutConfiguration: HKWorkoutConfiguration) throws {
-        self.activityValue = Int(workoutConfiguration.activityType.rawValue)
-        self.locationValue = workoutConfiguration.locationType.rawValue
-        self.swimmingValue = workoutConfiguration.swimmingLocationType.rawValue
-        self.harmonized = try workoutConfiguration.harmonize()
-    }
-}
-// MARK: - Original
-@available(iOS 10.0, *)
-extension WorkoutConfiguration: Original {
-    func asOriginal() throws -> HKWorkoutConfiguration {
-        let configuration = HKWorkoutConfiguration()
-        if let activityType = HKWorkoutActivityType(rawValue: UInt(activityValue)) {
-            configuration.activityType = activityType
-        }
-        if let locationType = HKWorkoutSessionLocationType(rawValue: locationValue) {
-            configuration.locationType = locationType
-        }
-        if let swimmingLocationType = HKWorkoutSwimmingLocationType(rawValue: swimmingValue) {
-            configuration.swimmingLocationType = swimmingLocationType
-        }
-        configuration.lapLength = HKQuantity(
-            unit: HKUnit.init(from: harmonized.unit),
-            doubleValue: harmonized.value
-        )
-        return HKWorkoutConfiguration()
-    }
 }
 // MARK: - Payload
-@available(iOS 10.0, *)
 extension WorkoutConfiguration.Harmonized: Payload {
+    /**
+     Makes a **WorkoutConfiguration.Harmonized** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(
         from dictionary: [String: Any]
     ) throws -> WorkoutConfiguration.Harmonized {

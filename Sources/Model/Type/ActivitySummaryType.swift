@@ -13,14 +13,17 @@ import HealthKit
 public enum ActivitySummaryType: Int, CaseIterable, ObjectType {
     case activitySummaryType
 
-    public var original: HKObjectType? {
+    /// The HealthKit identifier of the type; nil when the type is not available on the running OS
+    public var identifier: String? {
+        return original?.identifier
+    }
+
+    var original: HKObjectType? {
         switch self {
         case .activitySummaryType:
-            if #available(iOS 9.3, *) {
-                return HKObjectType.activitySummaryType()
-            } else {
-                return nil
-            }
+            return HKObjectType.activitySummaryType()
         }
     }
 }
+// MARK: - HealthKitObjectTypeConvertible
+extension ActivitySummaryType: HealthKitObjectTypeConvertible {}

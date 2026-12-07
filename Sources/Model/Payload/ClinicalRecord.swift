@@ -5,17 +5,20 @@
 //  Created by Quentin on 01.08.24.
 //
 
+#if os(iOS)
 import HealthKit
 
-@available(iOS 12.0, *)
+/// **ClinicalRecord** a FHIR health record (iOS)
 public struct ClinicalRecord: Identifiable, Sample {
+    /// The value part of **ClinicalRecord**, with its metadata
     public struct Harmonized: Codable {
         public let displayName: String
         public let fhirSourceUrl: String?
         public let fhirVersion: String?
         public let fhirData: String?
         public let metadata: Metadata?
-        
+
+        /// Creates the **Harmonized** from its fields
         public init(
             displayName: String,
             fhirSourceUrl: String?,
@@ -29,7 +32,8 @@ public struct ClinicalRecord: Identifiable, Sample {
             self.fhirData = fhirData
             self.metadata = metadata
         }
-        
+
+        /// A copy with the given fields replaced; nil keeps the current value
         public func copyWith(
             displayName: String? = nil,
             fhirSourceUrl: String? = nil,
@@ -46,7 +50,7 @@ public struct ClinicalRecord: Identifiable, Sample {
             )
         }
     }
-    
+
     public let uuid: String
     public let identifier: String
     public let startTimestamp: Double
@@ -54,13 +58,9 @@ public struct ClinicalRecord: Identifiable, Sample {
     public let device: Device?
     public let sourceRevision: SourceRevision
     public let harmonized: Harmonized
-    
+
     init(clinicalRecord: HKClinicalRecord) throws {
-        let fhirVersion: String? = if #available(iOS 14.0, *) {
-            clinicalRecord.fhirResource?.fhirVersion.stringRepresentation
-        } else {
-            nil
-        }
+        let fhirVersion: String? = clinicalRecord.fhirResource?.fhirVersion.stringRepresentation
         var fhirData: String? {
             guard let data: Data = clinicalRecord.fhirResource?.data,
                   let jsonString = String(data: data, encoding: .utf8) else {
@@ -68,7 +68,7 @@ public struct ClinicalRecord: Identifiable, Sample {
             }
             return jsonString
         }
-        
+
         self.uuid = clinicalRecord.uuid.uuidString
         self.identifier = clinicalRecord.clinicalType.identifier
         self.startTimestamp = clinicalRecord.startDate.timeIntervalSince1970
@@ -83,8 +83,13 @@ public struct ClinicalRecord: Identifiable, Sample {
             metadata: clinicalRecord.metadata?.asMetadata
         )
     }
-    
+
+    /**
+     Creates the payload. **uuid** names the stored sample; a new one by default,
+     since HealthKit gives every saved sample its own
+     */
     public init(
+        uuid: String = UUID().uuidString,
         identifier: String,
         startTimestamp: Double,
         endTimestamp: Double,
@@ -92,7 +97,7 @@ public struct ClinicalRecord: Identifiable, Sample {
         sourceRevision: SourceRevision,
         harmonized: Harmonized
     ) {
-        self.uuid = UUID().uuidString
+        self.uuid = uuid
         self.identifier = identifier
         self.startTimestamp = startTimestamp
         self.endTimestamp = endTimestamp
@@ -100,8 +105,10 @@ public struct ClinicalRecord: Identifiable, Sample {
         self.sourceRevision = sourceRevision
         self.harmonized = harmonized
     }
-    
+
+    /// A copy with the given fields replaced; nil keeps the current value, including the **uuid**
     public func copyWith(
+        uuid: String? = nil,
         identifier: String? = nil,
         startTimestamp: Double? = nil,
         endTimestamp: Double? = nil,
@@ -110,6 +117,7 @@ public struct ClinicalRecord: Identifiable, Sample {
         harmonized: Harmonized? = nil
     ) -> ClinicalRecord {
         return ClinicalRecord(
+            uuid: uuid ?? self.uuid,
             identifier: identifier ?? self.identifier,
             startTimestamp: startTimestamp ?? self.startTimestamp,
             endTimestamp: endTimestamp ?? self.endTimestamp,
@@ -120,8 +128,12 @@ public struct ClinicalRecord: Identifiable, Sample {
     }
 }
 // MARK: - Payload
-@available(iOS 12.0, *)
 extension ClinicalRecord: Payload {
+    /**
+     Makes a **ClinicalRecord** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(from dictionary: [String: Any]) throws -> ClinicalRecord {
         guard
             let identifier = dictionary["identifier"] as? String,
@@ -134,6 +146,7 @@ extension ClinicalRecord: Payload {
         }
         let device = dictionary["device"] as? [String: Any]
         return ClinicalRecord(
+            uuid: dictionary.payloadUUID,
             identifier: identifier,
             startTimestamp: Double(truncating: startTimestamp),
             endTimestamp: Double(truncating: endTimestamp),
@@ -144,40 +157,22 @@ extension ClinicalRecord: Payload {
             harmonized: try Harmonized.make(from: harmonized)
         )
     }
-    public static func collect(from array: [Any]) throws -> [ClinicalRecord] {
-        var results = [ClinicalRecord]()
-        for element in array {
-            if let dictionary = element as? [String: Any] {
-                let harmonized = try ClinicalRecord.make(from: dictionary)
-                results.append(harmonized)
-            }
-        }
-        return results
-    }
 }
 // MARK: - Factory
-@available(iOS 12.0, *)
 extension ClinicalRecord {
-    public static func collect(results: [HKSample]) -> [ClinicalRecord] {
-        var samples = [ClinicalRecord]()
-        if let clinicalRecords = results as? [HKClinicalRecord] {
-            for clinicalRecord in clinicalRecords {
-                do {
-                    let sample = try ClinicalRecord(
-                        clinicalRecord: clinicalRecord
-                    )
-                    samples.append(sample)
-                } catch {
-                    continue
-                }
-            }
+    static func collect(results: [HKSample]) throws -> [ClinicalRecord] {
+        return try results.converted { (sample: HKClinicalRecord) in
+            try ClinicalRecord(clinicalRecord: sample)
         }
-        return samples
     }
 }
 // MARK: - Payload
-@available(iOS 12.0, *)
 extension ClinicalRecord.Harmonized: Payload {
+    /**
+     Makes a **ClinicalRecord.Harmonized** from a dictionary with the keys of its JSON encoding.
+     - Parameter dictionary: **[String: Any]** dictionary
+     - Throws: HealthKitError.invalidValue when a required key is missing or malformed
+     */
     public static func make(from dictionary: [String: Any]) throws -> ClinicalRecord.Harmonized {
         guard
             let displayName = dictionary["displayName"] as? String,
@@ -193,7 +188,8 @@ extension ClinicalRecord.Harmonized: Payload {
             fhirSourceUrl: fhirSourceUrl,
             fhirVersion: fhirVersion,
             fhirData: fhirData,
-            metadata: metadata?.asMetadata
+            metadata: try metadata.map(Metadata.make)
         )
     }
 }
+#endif

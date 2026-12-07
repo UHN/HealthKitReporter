@@ -1,11 +1,12 @@
 //
 //  CategoryTests.swift
-//  
+//  HealthKitReporter
 //
 //  Created by Kachalov, Victor on 03.09.21.
 //
 
 import XCTest
+import HealthKit
 import HealthKitReporter
 
 class CategoryTests: XCTestCase {
@@ -139,5 +140,111 @@ class CategoryTests: XCTestCase {
         XCTAssertEqual(sut.harmonized.description, "HKCategoryValueSleepAnalysis")
         XCTAssertEqual(sut.harmonized.detail, "Asleep")
         XCTAssertEqual(sut.harmonized.metadata, ["HKWasUserEntered": "1"])
+    }
+    private var harmonizedDictionary: [String: Any] {
+        return [
+            "value": 1,
+            "description": "HKCategoryValueSleepAnalysis",
+            "detail": "Asleep",
+            "metadata": [
+                "HKWasUserEntered": "1"
+            ]
+        ]
+    }
+    private var dictionary: [String: Any] {
+        return [
+            "identifier": "HKCategoryTypeIdentifierSleepAnalysis",
+            "startTimestamp": startTimestamp,
+            "endTimestamp": endTimestamp,
+            "device": deviceDictionary,
+            "sourceRevision": sourceRevisionDictionary,
+            "harmonized": harmonizedDictionary
+        ]
+    }
+    func testCreateFromInvalidDictionary() throws {
+        assertEachKeyIsRequired(
+            ["identifier", "startTimestamp", "endTimestamp", "sourceRevision", "harmonized"],
+            in: dictionary,
+            make: Category.make
+        )
+        assertEachKeyIsRequired(
+            ["value", "description", "detail"],
+            in: harmonizedDictionary,
+            make: Category.Harmonized.make
+        )
+    }
+    func testCreateFromDictionaryWithoutDevice() throws {
+        var dictionary = dictionary
+        dictionary.removeValue(forKey: "device")
+        let sut = try Category.make(from: dictionary)
+        XCTAssertNil(sut.device)
+    }
+    func testCopyWithNoArgumentsKeepsAllFields() throws {
+        let sut = try Category.make(from: dictionary)
+        XCTAssertEqual(try json(sut.copyWith()), try json(sut))
+        XCTAssertEqual(try json(sut.harmonized.copyWith()), try json(sut.harmonized))
+    }
+    func testCopyWithChangesOnlyGivenField() throws {
+        let sut = try Category.make(from: dictionary)
+        let copy = sut.copyWith(endTimestamp: 1)
+        XCTAssertEqual(copy.endTimestamp, 1, accuracy: 0.001)
+        XCTAssertEqual(
+            try json(copy, excluding: ["endTimestamp"]),
+            try json(sut, excluding: ["endTimestamp"])
+        )
+        let harmonized = sut.harmonized.copyWith(detail: "InBed")
+        XCTAssertEqual(harmonized.detail, "InBed")
+        XCTAssertEqual(
+            try json(harmonized, excluding: ["detail"]),
+            try json(sut.harmonized, excluding: ["detail"])
+        )
+    }
+    func testCollectRejectsNonDictionaryElements() throws {
+        assertInvalidValue(try Category.collect(from: [dictionary, "invalid"]))
+        assertInvalidValue(try Category.collect(from: [dictionary, 1]))
+        let sut = try Category.collect(from: [dictionary, dictionary])
+        XCTAssertEqual(sut.count, 2)
+        XCTAssertEqual(sut[0].identifier, "HKCategoryTypeIdentifierSleepAnalysis")
+        XCTAssertEqual(sut[1].identifier, "HKCategoryTypeIdentifierSleepAnalysis")
+    }
+    func testCollectThrowsOnInvalidDictionary() throws {
+        assertInvalidValue(try Category.collect(from: [dictionary, ["identifier": "invalid"]]))
+    }
+}
+// MARK: - Factory
+extension CategoryTests {
+    /// Valid sample values for types whose value enum has no case at 0
+    private var values: [CategoryType: Int] {
+        var values: [CategoryType: Int] = [
+            .menstrualFlow: HKCategoryValueMenstrualFlow.unspecified.rawValue,
+            .ovulationTestResult: HKCategoryValueOvulationTestResult.negative.rawValue,
+            .cervicalMucusQuality: HKCategoryValueCervicalMucusQuality.dry.rawValue,
+            .contraceptive: HKCategoryValueContraceptive.unspecified.rawValue,
+            .audioExposureEvent: HKCategoryValueEnvironmentalAudioExposureEvent.momentaryLimit.rawValue,
+            .environmentalAudioExposureEvent:
+                HKCategoryValueEnvironmentalAudioExposureEvent.momentaryLimit.rawValue,
+            .headphoneAudioExposureEvent: HKCategoryValueHeadphoneAudioExposureEvent.sevenDayLimit.rawValue,
+            .lowCardioFitnessEvent: HKCategoryValueLowCardioFitnessEvent.lowFitness.rawValue,
+            .pregnancyTestResult: HKCategoryValuePregnancyTestResult.negative.rawValue,
+            .progesteroneTestResult: HKCategoryValueProgesteroneTestResult.negative.rawValue,
+            .appleWalkingSteadinessEvent: HKCategoryValueAppleWalkingSteadinessEvent.initialLow.rawValue
+        ]
+        if #available(iOS 18.0, watchOS 11.0, *) {
+            values[.bleedingAfterPregnancy] = HKCategoryValueVaginalBleeding.light.rawValue
+            values[.bleedingDuringPregnancy] = HKCategoryValueVaginalBleeding.heavy.rawValue
+        }
+        return values
+    }
+
+}
+
+// MARK: - Identity
+extension CategoryTests {
+    func testCreateFromDictionaryKeepsUUID() throws {
+        try assertMakeKeepsUUID(from: dictionary, make: Category.make)
+    }
+    func testCopyWithKeepsUUID() throws {
+        let sut = try Category.make(from: dictionary)
+        XCTAssertEqual(sut.copyWith(startTimestamp: 1).uuid, sut.uuid)
     }
 }

@@ -13,14 +13,17 @@ import HealthKit
 public enum WorkoutType: Int, CaseIterable, SampleType {
     case workoutType
 
+    /// The HealthKit identifier of the type; nil when the type is not available on the running OS
     public var identifier: String? {
         return original?.identifier
     }
 
-    public var original: HKObjectType? {
+    var original: HKObjectType? {
         switch self {
         case .workoutType:
             return HKObjectType.workoutType()
         }
     }
 }
+// MARK: - HealthKitObjectTypeConvertible
+extension WorkoutType: HealthKitObjectTypeConvertible {}

@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.2.0] - 07.12.2026.
+
+
+### Features
+
+* **metadata:** upstream 4.1.1 with metadata dates as a timestamp and an ISO 8601 string ([c84fff6](https://github.com/UHN/HealthKitReporter/commit/c84fff60e8e3a749c0aff1503c6096d682c53ca9))
+* **metadata:** write metadata dates as a timestamp and an ISO 8601 string ([b03837a](https://github.com/UHN/HealthKitReporter/commit/b03837a1ad9f4e29f79507c34f779e0847b215a9))
+
 ## [4.1.1] - 09.10.2026.
 
 
